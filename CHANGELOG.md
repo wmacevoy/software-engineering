@@ -24,6 +24,17 @@ the checker holds a patch to that.
 **If you keep a copy** of AGENTS.md or the templates, read *For copies* in each release newer than
 yours.
 
+## v1.8 — unreleased
+
+[Changes on main since v1.7](https://github.com/wmacevoy/software-engineering/compare/v1.7...main)
+
+### New
+
+- [SE1/D14](guide/05-design.md#d14) Choose the fundamental shape from the problem, and make it predict. A draft on the
+  branch `shape-choice`, from one field report with no trial
+  ([GAPS](GAPS.md#field-report-dnd-5e-api-kotlin-2026-11-11), issue #8). AGENTS.md and the requirements template do not
+  cite it yet, because the checker refuses a copy that cites an ID ahead of its label.
+
 ## v1.7 — 2026-11-05
 
 [Full diff from v1.6](https://github.com/wmacevoy/software-engineering/compare/v1.6...v1.7) ·

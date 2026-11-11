@@ -431,6 +431,69 @@ cannot be delegated, and capable agents make it more important rather than less
 
 > **Ask:** "Who said this, and how would I check?"
 
+### <a id="d14"></a>SE1/D14. Choose the fundamental shape from the problem, and make it predict
+
+*New in v1.8 (unreleased).*
+
+> **Quick:** Requirements are unknowing in the world; the fundamental shape is unknowing in software, and a fluent wrong one passes every check. Read it off the problem: who owns the state, whose model it is, what differs only in data, where a rule would live. Each item names its force and what it refuses; a pattern's name is a claim to test. Before building, get a rival written without seeing yours, and predict where five changes land.
+
+Requirements are unknowing in the world, and the guide spends a chapter on drawing them out. The
+fundamental shape ([SE1/D9](#d9)) is unknowing in software: the first design decision, kept with the
+requirements because it is versioned like one. An expert chooses it by recognition. Everyone else,
+an agent included, chooses it by fluency, and a shape chosen that way arrives confident, is accepted
+in conversation, and passes every check, because nothing checks it
+([SE1/A2](10-agents.md#a2)). The holder does not need to know the right shape. The holder needs a
+statement that can be caught being wrong.
+
+**Read the forces off the problem before naming anything.** Each question is one this chapter
+already asks; here its answer decides structure.
+
+| Ask of the problem | What the answer settles |
+| ------------------ | ----------------------- |
+| Does anything here change state, and who owns it? ([SE1/D1](#d1)) | Nothing changes: no lifecycle to model. A copy needs an age, not a guard. |
+| Is the model ours, or someone else's? ([SE1/D2](#d2), [SE1/D6](#d6)) | Theirs: conform, and keep their spelling at one edge. Ours: translate at the border. |
+| Do many cases differ only in data? | One table of cases and one piece of code, not a copy of the code per case. |
+| Are there rules people argue about? ([SE1/D7](#d7)) | A place for rules that touches nothing else. |
+| Does a word change meaning somewhere? ([SE1/D9](#d9)) | A border there, and a name for what crosses it. |
+| Is there more than one surface, or more than one source? ([SE1/D10](#d10)) | A contract at that edge, and only at that edge. |
+| Is history a requirement, or will outsiders extend it? ([SE1/D11](#d11)) | A published format: a one-way door, taken on purpose. |
+
+**A structure whose force is absent is accidental complexity** ([SE1/D8](#d8)), however well it is
+built.
+
+**Write each item so it can be judged from outside the logic:** from the imports, the glossary, and
+where a diff lands. It says what the system is for or who owns what, names the force that calls for
+it, and has something it refuses. "Three layers in every package" is a layout: it belongs in the
+design, and it would be true of a system with a different purpose.
+
+**A borrowed name is a claim.** A pattern's name carries a purpose, and the name is easy to use
+without it. Ask what the named thing is for, and whether that is here. An anticorruption layer
+exists to keep a foreign model out; one whose output has its input's model keeps nothing out. A
+repository with `save` in a system that never writes guards a change that cannot happen.
+
+**Get a rival before you build.** One author's shape, a person's or an agent's, is a single
+unchecked reading, and agreeing with it in conversation checks nothing. Give someone who has not
+seen it only the problem and the code as it stands, and ask for the shape that the best advocate of
+a different answer would defend. Where the two disagree is the decision, now visible to a holder who
+is not an expert.
+
+**Then make it predict.** Before building, name five likely changes and write where each lands.
+After each real change, tag every edit: *essential* (any shape would need it), *shape* (this
+structure needs it), or *incidental*. A shape edit that recurs is the shape's price, and the
+question is whether its force is still there. Where behavior can be recorded from outside and
+building is cheap, build both shapes against the same record and make the same change to each
+([SE1/H10](09-people.md#h10)): the record makes the choice undoable, which a discussion does not.
+
+*Who claims this, and what would show it wrong.* Drafted by Claude Fable 5.2 with the author,
+2026-11-11, from one field report with no trial
+([GAPS](../GAPS.md#field-report-dnd-5e-api-kotlin-2026-11-11)): one project, one owner, agents of
+one family. The table is general practice recalled by an agent, and nothing in it was measured.
+*Wrong if:* a holder who is not an expert, following this, still accepts a shape that names a
+pattern without its purpose; or predictions written beforehand say no more about where changes land
+than the pattern's name did.
+
+> **Ask:** "Which fact about the problem calls for this, and where did we say the next change would land?"
+
 
 ---
 

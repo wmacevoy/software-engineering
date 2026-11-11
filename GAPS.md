@@ -679,3 +679,46 @@ for a future local time, because zone rules can change before it arrives, and "U
 muddled, because UTC's offset is zero.
 
 **Open:** whether the wording changes what anyone builds. Nothing has tested it.
+
+## Field report: dnd-5e-api-kotlin, 2026-11-11
+
+A Kotlin and Spring API that serves another project's game-rules data, read-only, over REST and MCP (a private
+repository; issue #8 is the owner's report). One maintainer, adopting v1.7 on existing code. The work was done by
+Claude Opus 5.5 sessions, with two documents by Claude Fable 5.2. This entry was written by Claude Fable 5.2 from
+the issue and from the field repository's `EXPERIMENT.md`, `CHANGE_WORK.md`, `PROPOSAL_DDD_SHAPE.md`,
+`SHAPES_GUIDE.md`, and the three branches' shape statements. It read those and ran nothing.
+
+### 1. A fundamental shape was settled wrongly, with confidence, and passed every check
+
+The owner asked whether the code's layering was essential or imposed ([SE1/D8](guide/05-design.md#d8)). An agent
+proposed a branch as domain-driven design and wrote its shape. The items described packages, three layers in each,
+and a persistence adapter called an anticorruption layer, in front of a model that was upstream's own. The owner
+caught it: "it isn't about counts, but about purpose." A second model, given only the base code and asked for the
+shape that domain-driven design's best advocate would defend, found no core subdomain and a conformist relationship
+to upstream. The first branch was renamed `layered`.
+
+`./se --doctor` passed the mislabelled shape, as it should: it checks that the items exist and are cited by version.
+Nothing in the guide gave the agent or a reviewer a way to tell a shape from a layout. [SE1/D9](guide/05-design.md#d9)
+says one person holds the shape; it does not say what an item contains or how to choose one.
+[SE1/W14](guide/08-work.md#w14) places it and gives no example. The author, 2026-11-11: "Choosing shape as a
+discussion with the agent working on dnd was not a spike, it was settled wrongly and with confidence, and a human
+trying to guide them that was not an expert (or an expert with too rigid a stance) would not have helped."
+
+What did help was a rival written without sight of the first, and the changes. The shape written from purpose
+landed close to the data-driven branch that had been built as layering's opposite. The issue reports one new
+resource as 6 lines in 1 Kotlin file on the data-driven branch and 170 lines in 10 files on the layered one, with
+identical recorded output; this entry did not recount them.
+
+**Proposal, drafted:** [SE1/D14](guide/05-design.md#d14), on the branch `shape-choice`. The author, 2026-11-11:
+"requirements is unknowing in the world, shape is unknowing in software", and "there should be guidelines on
+SHAPE-* and how to choose them." The author also said where the fundamental shape sits: it is a design constraint,
+"the highest level iteration on solving a problem", kept with the requirements because its versioning is theirs, and
+moving it would take a v2. D14 says so and leaves D9 as it is.
+
+**Left out, on purpose:** the field repository's catalogue of fourteen named shapes. It is general practice recalled
+by an agent, with nothing measured. D14 keeps only the questions that choose between them.
+
+**Open:** the evidence is thin. One project, one owner, agents of one family. Only the first of five planned changes
+is recorded, on one branch; the change predicted to favor layering has not been run. In the one cold-start test, a
+smaller model finished the same fix on all three branches, in 5.2 to 8.4 minutes. Nothing has tried D14 on a holder
+who is not an expert, which is the case it is written for.
