@@ -42,7 +42,7 @@ STALE_DAYS = 7          # a queue row in progress this long with no movement is 
 CACHE_STALE_DAYS = 30   # a release check older than this is reported as stale (invented)
 
 Finding = namedtuple("Finding", "name ids state text fix")  # state: pass | warn | none yet | fail
-PASS, WARN, NONE, FAIL = "pass", "warn", "none yet", "fail"
+PASS, WARN, NONE, FAIL, NA = "pass", "warn", "none yet", "fail", "n/a"
 LABEL_RE = re.compile(r"This copy is\s+from\s+\*\*(v\d+\.\d+)\*\*")  # \s+: copies are wrapped at 100 columns, and the label can break across a line
 # A bullet (`- **UI-1** *(since v1)*`) or a table row (`| **UI-1** | *(since v1)* ... |`)
 REQ_ID_RE = re.compile(r"\*\*([A-Z]{2,}-\d+)\*\*\s*(?:\|\s*)?\*\(since v(\d+)\)\*")
@@ -657,6 +657,94 @@ def check_ci(repo, check_cmd):
     return Finding("CI", "SE1/O3", FAIL, f"no workflow runs `{missing[0]}`, part of the guide's check", "CI runs the same command the guide names, so one recipe cannot drift")
 
 
+ADOPTION_RE = re.compile(r"\badoption review verdict:\s*(pass|fail)\b.*\bby\s+([^_,]+),?\s+(\d{4}-\d{2}-\d{2})", re.I)
+
+
+def check_adoption(repo):
+    """Whether the owner's verdict on the adoption review is in FINDINGS. Only that the line is there (SE1/F5)."""
+    name, ids = "adoption review", "SE1/W12"
+    req, _, _ = latest_requirements(repo)
+    found = sorted((m.group(3), m.group(1).lower() == "fail", m.group(2).strip())
+                   for m in ADOPTION_RE.finditer(read(req.parent / "FINDINGS.md") if req else ""))
+    if not found:
+        return Finding(name, ids, NONE, "none recorded", "a reviewer who did not migrate interviews the one who did (ADOPT.md step 9)")
+    date, failed, who = found[-1]
+    return Finding(name, ids, WARN if failed else PASS,
+                   f"verdict {'fail' if failed else 'pass'} {date} by {who}; the review's quality is not checked",
+                   "do what the review found, then ask for a new verdict")
+
+
+# ---------------------------------------------------------------- the account's training setting
+
+# On a consumer Claude account, whether code an agent reads may train a model depends on "Help improve our AI
+# models", which no documented command lets a script read. This endpoint is undocumented (issue #10), so anything
+# unexpected reads as unknown, never off. That the provider keeps to the setting is a K4, not tested (SE1/U4).
+SETTINGS_URL = "https://api.anthropic.com/api/oauth/account/settings"
+
+
+def claude_account(env=None):
+    """(kind, detail, token): kind is api-key, none, commercial, consumer, or unknown; a token only for consumer."""
+    env = os.environ if env is None else env
+    if env.get("ANTHROPIC_API_KEY"):
+        return "api-key", "ANTHROPIC_API_KEY is set", None
+    path = Path(env.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / ".credentials.json"
+    try:
+        oauth = json.loads(path.read_text(encoding="utf-8"))["claudeAiOauth"]
+        plan, token = oauth.get("subscriptionType"), oauth.get("accessToken")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return "none", f"no readable {path.name} (macOS keeps the login in the Keychain)", None
+    if plan in ("team", "enterprise"):
+        return "commercial", f"plan {plan}", None
+    if plan in ("free", "pro", "max"):
+        return "consumer", f"plan {plan}", token
+    return "unknown", "a plan this does not know", None
+
+
+def fetch_settings(token, timeout=3, url=SETTINGS_URL):
+    """(status, body or None). Raises nothing, and follows no redirect, which would carry the token elsewhere."""
+    import urllib.error
+    import urllib.request
+
+    class Stay(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **kw):
+            return None
+    req = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {token}", "anthropic-beta": "oauth-2025-04-20", "User-Agent": f"se/{RELEASE}"})
+    try:
+        with urllib.request.build_opener(Stay).open(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        e.close()
+        return e.code, None
+    except Exception:  # offline, a timeout, a body that is not JSON: all unknown
+        return None, None
+
+
+def check_training(repo, online=True, account=claude_account, fetch=fetch_settings):
+    name, ids, look = "training setting", "SE1/O8", "check it with /privacy-settings"
+    m = re.search(r"\*\*Training setting:?\*\*:?[ \t]*`?(off|any)\b", read(Path(repo) / "CONTRIBUTING.md"), re.I)
+    required = m.group(1).lower() if m else None
+    if not online:
+        return Finding(name, ids, NONE, "not read: offline", look)
+    kind, detail, token = account()
+    if kind in ("api-key", "commercial"):
+        return Finding(name, ids, NA, f"{detail}: the consumer setting does not apply", "")
+    if kind != "consumer" or not token:
+        return Finding(name, ids, WARN, f"unknown: {detail}", look)
+    status, body = fetch(token)
+    value = body.get("grove_enabled") if status == 200 and isinstance(body, dict) else None
+    if value is not True and value is not False:
+        why = "no answer" if not status else f"HTTP {status}" if status != 200 else "an answer this does not understand"
+        return Finding(name, ids, WARN, f"unknown: {why} from the account settings", look)
+    day = re.match(r"\d{4}-\d{2}-\d{2}", str(body.get("grove_updated_at") or ""))
+    text = f"{'on' if value else 'off'} since {day.group(0) if day else 'a date not given'}, read from the account"
+    if not value or required == "any":
+        return Finding(name, ids, PASS, text, "")
+    return Finding(name, ids, FAIL if required == "off" else WARN,
+                   text + (": CONTRIBUTING.md says off" if required else ": what a session sends may train a model"),
+                   "turn it off with /privacy-settings, or write the decision in CONTRIBUTING.md")
+
+
 def doctor(repo, online=True, cache_dir=None, fetch=default_fetch, today=None):
     repo = Path(repo).resolve()
     rel = release_check(online=online, cache_dir=cache_dir, fetch=fetch)
@@ -675,6 +763,8 @@ def doctor(repo, online=True, cache_dir=None, fetch=default_fetch, today=None):
     out.append(check_queue(repo, today))
     out.append(check_commits(repo))
     out.append(check_ci(repo, cmd))
+    out.append(check_adoption(repo))
+    out.append(check_training(repo, online))
     return out
 
 
@@ -858,7 +948,7 @@ def torn_state(repo, today=None):
     return out
 
 
-def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk, transcript=None, today=None, now=None, sleep=time.sleep, platform=sys.platform):
+def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk, transcript=None, today=None, now=None, sleep=time.sleep, platform=sys.platform, training=None):
     """Lines of the self test, and the verdict ('fragile'|'robust')."""
     env = os.environ if env is None else env
     hook_input = hook_input or {}
@@ -942,6 +1032,10 @@ def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk
         size = tree_bytes(claude_dir)
         if size is not None:
             reasons.append(f"transcripts in ~/.claude/projects: {size / 1e9:.1f} GB, and growing")
+    if claude and training:
+        row = training(repo)
+        if row.state != NA:
+            reasons.append(f"{row.name}: {row.text}")
     torn = torn_state(repo, today)
     fragile = bool(causes or refuse)
     verdict = "refused" if refuse else ("fragile" if fragile else "robust")
@@ -1087,7 +1181,7 @@ def main(argv=None):
                 hook_input = json.loads(sys.stdin.read() or "{}")
             except ValueError:
                 hook_input = {}
-        lines, verdict = post(repo, hook_input)
+        lines, verdict = post(repo, hook_input, training=check_training)
         if a.json:
             print(json.dumps({"verdict": verdict, "lines": lines}))
         else:
@@ -1103,6 +1197,7 @@ def main(argv=None):
             print(f"[{f.state:>8}] {f.name:<20} ({f.ids})  {f.text}{fix}")
         bad = sum(1 for f in findings if f.state == FAIL)
         print(f"{len(findings)} checks, {bad} failed" + ("" if bad else "; none yet is a true answer"))
+        print("these rows check form; none checks that the working set is true (ADOPT.md step 9)")
     return 1 if any(f.state == FAIL for f in findings) else 0
 
 
