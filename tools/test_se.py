@@ -421,6 +421,37 @@ class TestDoctorRed(Fixture):
         self.assertEqual(finding(f, "CI").state, se.FAIL)
         self.assertIn("node x.js", finding(f, "CI").text)
 
+    @staticmethod
+    def moved(**more):
+        """GOOD with its working set in dev/docs/ (issue #15)."""
+        files = {("dev/" + n if n.startswith("docs/") else n): text for n, text in GOOD.items()}
+        files.update(more)
+        return files
+
+    def test_the_working_set_in_dev_docs_is_found(self):
+        f = self.doctor(self.moved())
+        self.assertEqual(finding(f, "working set").state, se.PASS, finding(f, "working set").text)
+        self.assertNotEqual(finding(f, "queue").state, se.NONE)
+
+    def test_where_both_places_hold_requirements_the_newest_wins(self):
+        repo = make_repo(tempfile.mkdtemp(dir=self.tmp.name), self.moved(**{"docs/REQUIREMENTS_v1.md": "# old\n"}))
+        self.assertEqual(se.latest_requirements(repo)[0].parent.parent.name, "dev")
+
+    def test_a_working_set_a_site_is_built_from_warns(self):
+        site = lambda **files: se.check_working_set(make_repo(tempfile.mkdtemp(dir=self.tmp.name), files))  # a directory each
+        for marker in ("mkdocs.yml", "docs/conf.py", "docs/_config.yml"):
+            with self.subTest(marker=marker):
+                row = site(**{**GOOD, marker: "x\n"})
+                self.assertEqual(row.state, se.WARN, row.text)
+                self.assertIn(marker, row.text)
+                self.assertEqual(site(**self.moved(**{marker: "x\n"})).state, se.PASS)
+        row = site(**self.moved(**{"_config.yml": "title: x\n"}))  # Jekyll at the root publishes everything it does not exclude
+        self.assertEqual(row.state, se.WARN, row.text)
+        for out in ("exclude:\n  - tools/\n  - dev/\n", "exclude: [tools, 'dev/docs/']\n"):
+            with self.subTest(out=out):
+                self.assertEqual(site(**self.moved(**{"_config.yml": "title: x\n" + out})).state, se.PASS)
+        self.assertEqual(site(**self.moved(**{"_config.yml": "exclude:\n  - tools/\nkeep:\n  - dev/\n"})).state, se.WARN)
+
     def test_a_line_about_tests_is_not_a_check_command(self):
         # Issue #11: a release tag on a line that mentioned tests was taken for the check command.
         guide = "# Contributing\n\nThe tests are measured against `mosh-1.4.0-pf.7`.\n"

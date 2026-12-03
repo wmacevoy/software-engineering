@@ -168,17 +168,21 @@ def find_copy(repo):
     return None, None
 
 
+# Where the working set may live, first choice first. dev/docs/ since v1.8: docs/ is what gets published (issue #15).
+WORKING_DIRS = ("dev/docs", "docs", ".")
+
+
 def latest_requirements(repo):
-    """(path, version, {id: since}) for the highest-numbered docs/REQUIREMENTS_vN.md, or (None, 0, {})."""
+    """(path, version, {id: since}) for the highest-numbered REQUIREMENTS_vN.md in WORKING_DIRS, or (None, 0, {})."""
     found = []
-    for d in (Path(repo) / "docs", Path(repo)):
+    for rank, d in enumerate(Path(repo) / name for name in WORKING_DIRS):
         for p in d.glob("REQUIREMENTS_v*.md"):
             m = re.search(r"_v(\d+)\.md$", p.name)
             if m:
-                found.append((int(m.group(1)), p))
+                found.append((int(m.group(1)), -rank, p))
     if not found:
         return None, 0, {}
-    version, path = max(found)
+    version, _, path = max(found)
     ids = {m.group(1): int(m.group(2)) for m in REQ_ID_RE.finditer(read(path))}
     return path, version, ids
 
@@ -409,6 +413,30 @@ def check_guide(repo):
                    "write one from the guide's template (ADOPT.md step 3)"), None
 
 
+# A file that says a site is built, and the directory it is built from. Pages can also be set to publish a
+# directory with no file to show it, and that is not seen here.
+SITES = (("mkdocs.yml", "docs"), ("docs/conf.py", "docs"), ("docs/_config.yml", "docs"), ("docs/index.html", "docs"),
+         ("docusaurus.config.js", "docs"), ("docusaurus.config.ts", "docs"), ("_config.yml", "."))
+
+
+def jekyll_excludes(text):
+    m = re.search(r"^exclude:[ \t]*(\[.*?\]|(?:\n[ \t]*-.*)+)", text, re.M)
+    return {w.strip("/") for w in re.findall(r"[\w./-]*\w[\w./-]*", m.group(1))} if m else set()
+
+
+def published_by(repo, docs):
+    """The file that says a site is built from the working set's directory, or None."""
+    where = docs.relative_to(Path(repo)).as_posix()
+    for marker, built in SITES:
+        path = Path(repo) / marker
+        if not path.is_file() or built not in (".", where):
+            continue
+        if marker == "_config.yml" and jekyll_excludes(read(path)) & {where, where.split("/")[0]}:
+            continue
+        return marker
+    return None
+
+
 def check_working_set(repo):
     req, version, ids = latest_requirements(repo)
     if not req:
@@ -419,10 +447,10 @@ def check_working_set(repo):
         others = [n for n in others if n not in ("QUEUE", "FINDINGS") and not re.match(r"(REQUIREMENTS|DESIGN)_v\d+$", n)]
         if others:
             shown = ", ".join(others[:5]) + (f" and {len(others) - 5} more" if len(others) > 5 else "")
-            return Finding("working set", "SE1/W10", NONE, f"no docs/REQUIREMENTS_vN.md; docs/ holds {shown}, which is not SE1's layout",
+            return Finding("working set", "SE1/W10", NONE, f"no REQUIREMENTS_vN.md in dev/docs/ or docs/; docs/ holds {shown}, which is not SE1's layout",
                            "if the project follows another guide, that guide's checker says whether its set is complete; "
                            "se checks SE1's (REQUIREMENTS_vN, DESIGN_vN, QUEUE, FINDINGS) only")
-        return Finding("working set", "SE1/W10", NONE, "no docs/REQUIREMENTS_vN.md",
+        return Finding("working set", "SE1/W10", NONE, "no REQUIREMENTS_vN.md in dev/docs/ or docs/",
                        "treat each task's text as its requirement, marked (inferred); propose the W12 reconstruction")
     docs = req.parent
     missing = [n for n in ("QUEUE.md", "FINDINGS.md") if not (docs / n).is_file()]
@@ -435,6 +463,10 @@ def check_working_set(repo):
         return Finding("working set", "SE1/W10, SE1/R9", FAIL if sections else NONE,
                        f"REQUIREMENTS_v{version} ({len(ids)} requirements); missing: {what}",
                        "AGENTS.md searches Non-goals and Scope decisions before every task; they must exist, even short")
+    site = published_by(repo, docs)
+    if site:
+        return Finding("working set", "SE1/W10, SE1/U7", WARN, f"{site} builds a site that includes {docs.relative_to(Path(repo)).as_posix()}/, where the working set is",
+                       "move it to dev/docs/, or leave its directory out of the site")
     return Finding("working set", "SE1/W10, SE1/R9", PASS,
                    f"REQUIREMENTS_v{version} ({len(ids)} requirements), DESIGN, QUEUE, FINDINGS; Non-goals and Scope decisions present", "")
 
@@ -571,7 +603,7 @@ def parse_table(text):
 
 def check_queue(repo, today=None):
     today = today or dt.date.today()
-    q = next((p for p in (Path(repo) / "docs" / "QUEUE.md", Path(repo) / "QUEUE.md") if p.is_file()), None)
+    q = next((p for p in (Path(repo) / d / "QUEUE.md" for d in WORKING_DIRS) if p.is_file()), None)
     if not q:
         return Finding("queue", "SE1/W10, SE1/H4", NONE, "no QUEUE.md", "the task description is the queue item (ADOPT.md)")
     rows = [r for r in parse_table(read(q)) if any("status" in k for k in r)]
