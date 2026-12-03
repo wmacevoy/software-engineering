@@ -459,7 +459,7 @@ already asks; here its answer decides structure.
 | Who must read this, and how much at once? ([SE1/D15](#d15)) | How small each part must be: no larger than one reader can hold. |
 | Is history a requirement, or will outsiders extend it? ([SE1/D11](#d11)) | A published format: a one-way door, taken on purpose. |
 
-**Most of choosing a shape is finding the domains** ([SE1/D15](#d15)): the answers above are where
+**Most of choosing a shape is finding the Claim-Boundary Domains** ([SE1/D15](#d15)): the answers above are where
 they come from. Other shapes are used inside or around domains, or instead of them when there is a
 reason, and the reason is written down.
 
@@ -483,8 +483,9 @@ a different answer would defend. Where the two disagree is the decision, now vis
 is not an expert.
 
 **Then make it predict.** Before building, name five likely changes and write where each lands.
-A likely change should land in one domain; landing in two means a border is wrong or a domain is too
-big. After each real change, tag every edit: *essential* (any shape would need it), *shape* (this
+A likely change usually lands in one Claim-Boundary Domain. One that lands in two is a reason to look:
+a change to a published contract touches its owner and its callers, and that is essential; edits that
+keep crossing for no such reason say a border is wrong or a domain is too big. After each real change, tag every edit: *essential* (any shape would need it), *shape* (this
 structure needs it), or *incidental*. A shape edit that recurs is the shape's price, and the
 question is whether its force is still there. Where behavior can be recorded from outside and
 building is cheap, build both shapes against the same record and make the same change to each
@@ -505,7 +506,7 @@ than the pattern's name did.
 
 *New in v1.8 (unreleased).*
 
-> **Quick:** Unless there is a reason not to, build from Claim-Boundary Domains; a simple thing is one small one. Each is a small precise vocabulary, a boundary (its API or ABI), and claims written in that vocabulary about that boundary. Use one through its boundary and claims, never its inside. If its concepts will not fit a few precise words, no claim about it can be tested.
+> **Quick:** Unless there is a reason not to, build from Claim-Boundary Domains; a simple thing is one small one. Each is a small precise vocabulary, a boundary (its API or ABI), and claims written in that vocabulary about that boundary. Use one through its boundary and claims, never its inside. A claim on a vague word cannot be shown false, and every added word makes claims costlier to check.
 
 Nobody can reason about a large thing all at once, agents included, and there are many ways to
 manage that: layers, services, pipelines, objects, events, a framework's conventions. This guide
@@ -526,7 +527,8 @@ Claim-Boundary Domain is what that reasoning produces: the words become its voca
 meaning changes becomes a boundary, and what must hold becomes its claims. They are different, as an
 activity and its product, and the same, because it is one piece of reasoning. A boundary drawn
 without the reasoning is a guess; reasoning that ends without claims is not finished. The questions
-that find them are in [SE1/D14](#d14). Here, "domain" alone means a Claim-Boundary Domain.
+that find them are in [SE1/D14](#d14). Below, "domain" is short for it; the client's
+subject, as in "domain expert", is a different thing.
 
 **It is a preference, not a law.** A team may choose another strategy, or a codebase may already
 have one, and the code still gets written. Then the questions here are still worth asking inside
@@ -547,11 +549,16 @@ was made.
   down beside the boundary and versioned with it: changing a claim changes the interface
   ([SE1/D11](#d11)).
 
-**A simple, precise vocabulary is the first sign of a simple domain.** If the concepts cannot be
-described with a small number of precise words, no testable claim can be written. A claim that
-rests on a vague word has nothing that could make it false, and a claim that needs dozens of words
-is not simple reasoning, even when it is true. When the words will not settle, the boundary is
-probably in the wrong place.
+**A simple, precise vocabulary is the first sign of a simple domain.** A claim that rests on a vague
+word has nothing that could make it false. A large vocabulary can be precise, and its claims
+testable, but every word adds to what a reader must hold to check one. When the words will not
+settle, the boundary is probably in the wrong place. A small example, whole:
+
+| Part | An invoice, as a domain |
+| ---- | ----------------------- |
+| Words | *invoice*, *balance* (what is still owed, in cents), *payment*, *covers* (is at least the balance) |
+| Boundary | `open(cents)`, `pay(cents)`, which fails on an amount that is not positive, and `balance()` |
+| Claims | The balance is never negative. A payment that fails leaves the balance as it was. After a payment that covers it, the balance is 0. |
 
 **Users reason from the boundary and the claims, and from nothing else.** If using a domain
 correctly takes reading its implementation, the domain is unfinished: a claim is missing, or the

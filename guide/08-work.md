@@ -264,7 +264,8 @@ chat, not in a notebook:
   price and not written down gets rediscovered at full price.
 
 Put them in `dev/docs/` unless the repository already has a convention: they decide, they are for
-developers, and `docs/` is what gets published. Say where in the
+developers, and `docs/` is often published. Check what your site really publishes, also after moving
+them. Say where in the
 **repository guide** — the `CONTRIBUTING.md` (or equivalent) that tells a newcomer, human or agent,
 how to build, run, test, and reset the system ([SE1/A2](10-agents.md#a2)).
 

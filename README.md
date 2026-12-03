@@ -311,7 +311,7 @@ any rule.
 - **What has not.** One hook has been seen to fire on real compactions, an idle one and a manual
   `/compact`, on 2026-11-02 in this repository ([FINDINGS](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/FINDINGS.md)); every other hook is
   still "configured, not seen to fire", as the doctor says. Nothing has been tried
-  with an agent other than Claude except two reviews by OpenAI Codex, the second finding 4 of 5
+  with an agent other than Claude except three reviews by OpenAI Codex, the second finding 4 of 5
   planted defects ([the method](archive/reviews/REVIEW-METHOD-other-family.md)). U8 and U9
   rest on one author's observation and one project's trials, and say what would show them wrong.
   U10, W13, W14, and A12 rest on the author's decision, with no trial of their own yet. D14 rests on one

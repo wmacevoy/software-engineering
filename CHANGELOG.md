@@ -38,13 +38,13 @@ the setting at each start, with your login token.
 - [SE1/D14](guide/05-design.md#d14) Choose the fundamental shape from the problem, and make it predict. From one field report, with no
   trial.
 - [SE1/D15](guide/05-design.md#d15) Prefer Claim-Boundary Domains: a vocabulary, a boundary, and claims. A preference, not a law.
-  Thin evidence, and no review by another family.
+  Thin evidence. Reviewed by OpenAI Codex before release ([the review](archive/reviews/REVIEW-v1.8-codex.md)): eight findings, all acted on.
 
 ### Changed
 
 - [SE1/U9](guide/02-unknowing.md#u9) A recorded decision is a starting point, not a wall ([GAPS](GAPS.md#field-report-a-decision-held-as-a-wall-2026-11-28)).
-- [SE1/O8](guide/07-operating.md#o8) What an agent reads, its provider receives; check the training setting ([GAPS](GAPS.md#decided-without-a-trial-the-training-setting-2026-12-03)).
-- [SE1/W10](guide/08-work.md#w10) The working set goes in `dev/docs/`, because `docs/` is published (issue #15).
+- [SE1/O8](guide/07-operating.md#o8) An agent may send what it reads to a provider; check the training setting ([GAPS](GAPS.md#decided-without-a-trial-the-training-setting-2026-12-03)).
+- [SE1/W10](guide/08-work.md#w10) The working set goes in `dev/docs/`, because `docs/` is often published (issue #15).
 - [SE1/W12](guide/08-work.md#w12) A reconstructed requirement cites code, and someone who did not write it checks it and interviews the
   writer ([GAPS](GAPS.md#field-report-packard-power-rankings-2026-10-30)).
 
