@@ -22,12 +22,14 @@ find the guide using one of these loosely, that is a bug.
 | **Carry**               | Everything paid for as long as code exists: reading, review, upgrades, security surface, onboarding. |
 | **Chore** | A change that serves no requirement — a typo, a dependency update, a pure refactor — labeled as such. |
 | **Circuit breaker** | A wrapper that, after repeated failures to a dependency, fails fast for a while instead of waiting, then probes for recovery. |
+| **Claim** | Of a domain: a sentence in its vocabulary, about its boundary, that could be shown false — its invariant, a contract, or a law between operations ([SE1/D15](guide/05-design.md#d15)). |
 | **Comes due** | Said of a K4: the moment the world stops matching the useful falsehood. |
 | **Conformance test** | A test suite any implementation of an interface must pass, run from outside without reading its source. |
 | **Container / image** | An image is a built, self-contained description of an app's environment; a container is a running copy of one. |
 | **Contract**            | What one part promises another, written down: what it accepts, what it returns, and how it fails.    |
 | **Control plane** | A side channel — such as a test-only endpoint — that tells a component how to behave: slow, down, stuck, wrong. |
 | **CVE** | A published security vulnerability, with an ID, in a specific version of some software. |
+| **Domain** | A part drawn to make reasoning small: a precise vocabulary, a boundary (API or ABI), and claims in that vocabulary about that boundary. Used through those, never its inside ([SE1/D15](guide/05-design.md#d15)). |
 | **Design**              | The mechanism chosen to satisfy the requirements, and what was rejected. Changes with the team.      |
 | **Differential testing** | Checking your implementation against another one that owns the definition of correct, by running both on the same inputs ([SE1/T11](guide/06-testing.md#t11)). |
 | **Digest** | A content hash that names an exact image (per platform) rather than a tag that can move. |

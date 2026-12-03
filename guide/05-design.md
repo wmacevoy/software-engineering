@@ -432,6 +432,72 @@ cannot be delegated, and capable agents make it more important rather than less
 > **Ask:** "Who said this, and how would I check?"
 
 
+### <a id="d15"></a>SE1/D15. Prefer domains: a vocabulary, a boundary, and claims
+
+*New in v1.8 (unreleased).*
+
+> **Quick:** Unless there is a reason not to, build from domains; a simple thing is one small domain. A domain is a small precise vocabulary, a boundary (its API or ABI), and claims written in that vocabulary about that boundary. Use one through its boundary and claims, never its inside. If its concepts will not fit a few precise words, no claim about it can be tested.
+
+Nobody can reason about a large thing all at once, agents included, and there are many ways to
+manage that: layers, services, pipelines, objects, events, a framework's conventions. This guide
+prefers domains, and takes them as the default. The bet is that this is how reasoning scales: each
+part can be understood alone, and used by others without their redoing that work. A simple program fits the same frame: it
+is one domain, small enough to need no others.
+
+**Today agents hold a great deal together that no boundary does.** A session reads the insides,
+rebuilds what a claim would have said, relies on it, and forgets; the next session does it again.
+Each time it costs attention ([SE1/A12](10-agents.md#a12)), and each time it rebuilds wrongly it
+hands back a K3 that looks like working code ([SE1/A2](10-agents.md#a2)). That is a crutch, and it
+works until the parts outgrow what one context can read. The claims, written down once, are what
+lets it be put down.
+
+**It is a preference, not a law.** A team may choose another strategy, or a codebase may already
+have one, and the code still gets written. Then the questions here are still worth asking inside
+that strategy: what are the words, where is the boundary, what is claimed? Write the choice down as
+part of the fundamental shape ([SE1/D9](#d9)), with its reason, so the next reader knows which bet
+was made.
+
+**A domain is what makes reasoning small.** It has three parts:
+
+- **A vocabulary:** a few concepts, each with one precise meaning ([SE1/D9](#d9)). This is the
+  shared language of Evans's *Domain-Driven Design*, given a job: every claim is written in it.
+- **A boundary:** the API or ABI. What can be called, what each call takes and gives back, and how
+  it fails ([SE1/D10](#d10)). A bounded context, made exact.
+- **Claims:** what holds, said only through the boundary, never of what is inside it. Its
+  **invariant**, true between any two calls; each operation's **contract**; and its **laws**, what
+  holds between operations ("after a payment that covers it, the balance is 0"). They are written
+  down beside the boundary and versioned with it: changing a claim changes the interface
+  ([SE1/D11](#d11)).
+
+**A simple, precise vocabulary is the first sign of a simple domain.** If the concepts cannot be
+described with a small number of precise words, no testable claim can be written. A claim that
+rests on a vague word has nothing that could make it false, and a claim that needs dozens of words
+is not simple reasoning, even when it is true. When the words will not settle, the boundary is
+probably in the wrong place.
+
+**Users reason from the boundary and the claims, and from nothing else.** If using a domain
+correctly takes reading its implementation, the domain is unfinished: a claim is missing, or the
+boundary is wrong. Fix the domain, not the user. A user who relies on what the code happens to do
+today is holding a K3 ([SE1/U3](02-unknowing.md#u3)).
+
+**The goal is reasoning that is simple, isolated, and documented.** Each domain is reasoned about
+once, from the inside, by whoever owns it. Each user reasons from its claims alone, so a change
+inside that keeps the claims breaks nobody. And the reasoning lives in the repository, not in a
+head ([SE1/U6](02-unknowing.md#u6)).
+
+**How far a claim can be trusted is a separate question.** A claim may be held by tests, which
+check the cases they name ([SE1/T10](06-testing.md#t10)); proved, which covers every case; or only
+stated, and then it is a K4 its users rest on, named as such ([SE1/U4](02-unknowing.md#u4)). The
+discipline does not change with the evidence: users reason from the claims either way.
+
+What it rests on: one field project that holds its parts by proof, a small teaching example, and
+two trials of a small model working from claims alone, all by one author with agents of one family.
+What would show it wrong: a project that scaled further by another strategy, with no domains in this
+sense, and whose next maintainer could still guess the next part from the last.
+
+> **Ask:** "What are this domain's words, and what does it claim in them? Could someone use it
+> correctly from those alone?"
+
 ---
 
 Next: [6. Testing](06-testing.md) — making tests worth trusting.

@@ -24,6 +24,22 @@ the checker holds a patch to that.
 **If you keep a copy** of AGENTS.md or the templates, read *For copies* in each release newer than
 yours.
 
+## v1.8 — unreleased
+
+[Changes on main since v1.7](https://github.com/wmacevoy/software-engineering/compare/v1.7...main)
+
+**For copies:** re-copy QUICKREF.md, which has D15.
+
+### New
+
+- [SE1/D15](guide/05-design.md#d15) Prefer domains: a vocabulary, a boundary, and claims. A preference, not a law: the
+  default way to manage complexity, with the choice of another written into the fundamental shape. Rests on one field
+  project, a teaching example, and two small trials; no review by another family.
+
+### Also changed
+
+- The glossary has *Claim* and *Domain*.
+
 ## v1.7 — 2026-11-05
 
 [Full diff from v1.6](https://github.com/wmacevoy/software-engineering/compare/v1.6...v1.7) ·
