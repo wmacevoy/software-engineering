@@ -840,11 +840,44 @@ class TestPost(unittest.TestCase):
         self.assertTrue(lines[0].startswith("YOU WERE COMPACTED: 1 time"))
         self.assertIn("300000", lines[0])
 
-    def test_torn_state_is_named(self):
+    def test_torn_state_is_named_and_does_not_make_the_session_fragile(self):
+        # Issue #9: a session kept by tmux was called FRAGILE for uncommitted edits, and the owner went looking for a connection problem.
         Path(self.repo, "new.txt").write_text("x")
         lines, verdict = self.post({"TMUX": "1"})
-        self.assertEqual(verdict, "fragile")
-        self.assertTrue(any("torn state" in l for l in lines))
+        said = "\n".join(lines)
+        self.assertEqual(verdict, "robust")
+        self.assertIn("session: ROBUST · repository: TORN", said)
+        self.assertIn("  ! torn state already here", said)
+        self.assertIn("rules for the torn work", said)
+        self.assertNotIn("assume it will be cut", said)
+        self.assertNotIn("ordinary rules apply", said)
+
+    def test_only_the_causes_are_marked(self):
+        lines, _ = self.post({"TMUX": "1"}, power=("battery", 40, True))
+        marked = [l for l in lines if l.startswith("  ! ")]
+        self.assertEqual(len(marked), 1, lines)
+        self.assertIn("battery (40%)", marked[0])
+        self.assertNotIn("TORN", "\n".join(lines))
+
+    def test_each_remedy_comes_only_with_its_cause(self):
+        lessen = lambda lines: next((l for l in lines if l.startswith("to lessen it")), "")
+        claude = {"CLAUDECODE": "1"}
+        ssh = lessen(self.post({"SSH_TTY": "/dev/pts/1", **claude}, power=("none", None, None))[0])
+        self.assertIn("tmux", ssh)
+        self.assertNotIn("a remote host", ssh)  # already on one
+        self.assertNotIn("idleCompaction", ssh)
+        battery = lessen(self.post({"TMUX": "1", **claude}, power=("battery", 40, True))[0])
+        self.assertIn("plug in", battery)
+        self.assertIn("a remote host", battery)
+        self.assertNotIn("idleCompaction", battery)
+        disk = lessen(self.post({"TMUX": "1", **claude}, free=3.0)[0])
+        self.assertIn("free disk space", disk)
+        self.assertNotIn("a remote host", disk)
+        t = Path(self.tmp.name, "t.jsonl")
+        t.write_text(self.record(self.JUST_NOW))
+        compacted = lessen(self.post({"TMUX": "1", **claude}, hook={"source": "compact"}, transcript=t)[0])
+        self.assertIn("idleCompaction", compacted)
+        self.assertNotIn("a remote host", compacted)
 
 
 class TestHookAndSelf(unittest.TestCase):

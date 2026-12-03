@@ -831,7 +831,8 @@ def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk
     env = os.environ if env is None else env
     hook_input = hook_input or {}
     repo = Path(repo).resolve()
-    lines, reasons, fragile, refuse = [], [], False, []
+    lines, reasons, causes, refuse = [], [], [], []  # causes: the reasons that make the session fragile
+    sleeps = compacted = False
     claude = bool(env.get("CLAUDECODE"))
     runner = "Claude Code" if claude else "a runner that is not Claude Code (not inspected)"
     # Zellij sets ZELLIJ to "0", so this asks whether it is set, not whether it reads true.
@@ -846,21 +847,17 @@ def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk
     if container:
         reasons.append("container or CI: robust, and no human to ask")
     elif ssh and not mux:
-        fragile = True
-        reasons.append("over SSH with no tmux, screen, Zellij, or shpool: a dropped connection likely ends this session (inferred from the terminal, not from the runner)")
+        causes.append("over SSH with no tmux, screen, Zellij, or shpool: a dropped connection likely ends this session (inferred from the terminal, not from the runner)")
     elif not mux:
-        fragile = True
-        reasons.append("a local terminal with no tmux, screen, Zellij, or shpool: a closed lid or a crash likely ends this session (inferred from the terminal, not from the runner)")
+        causes.append("a local terminal with no tmux, screen, Zellij, or shpool: a closed lid or a crash likely ends this session (inferred from the terminal, not from the runner)")
     else:
         reasons.append(f"under a multiplexer ({mux}): terminal processes survive a dropped connection or a closed window; what the runner itself keeps is not inspected")
     src, pct, prevented = power()
     if src == "battery":
-        fragile = True
-        reasons.append(f"a laptop on battery ({pct}%)")
+        causes.append(f"a laptop on battery ({pct}%)")
     elif src == "ac" and pct is not None:
-        reasons.append(f"a laptop on AC power ({pct}%){'; sleep not inspected' if prevented is None else '; sleep prevented' if prevented else '; sleep not prevented'}")
-        if not prevented:
-            fragile = True
+        sleeps = not prevented
+        (causes if sleeps else reasons).append(f"a laptop on AC power ({pct}%){'; sleep not inspected' if prevented is None else '; sleep prevented' if prevented else '; sleep not prevented'}")
     if claude:
         reasons.append(f"Claude Code {entry or ''}{', attended' if attended == '1' else ', unattended' if attended == '0' else ''}".rstrip())
     else:
@@ -879,21 +876,23 @@ def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk
             sleep(0.2)
             comps, ctx = read_transcript(t)
     if source == "compact" and not recorded:
-        fragile = True
+        compacted = True
+        causes.append("compacted just now")
         lines.append(f"YOU WERE COMPACTED just now. The transcript has not recorded it yet, so its size is not known here "
                      f"({len(comps)} earlier on record). Everything above this line is recalled, not observed; the source "
                      "wins (SE1/A11).")
         lines += mission_and_shape(repo)
     elif source == "compact" or (comps and source != "startup"):
         pre, post_, trig, _ = comps[-1] if comps else (None, None, None, None)
-        fragile = True
+        compacted = True
         if own or source == "compact":
             lines.append(f"YOU WERE COMPACTED: {len(comps)} time(s) this session; the last ({trig}) replaced "
                          f"{pre or '?'} tokens with {post_ or '?'}. Everything above this line is recalled, not "
                          "observed; the source wins (SE1/A11).")
             lines += mission_and_shape(repo)
+            causes.append("compacted this session")
         else:
-            reasons.append(f"the newest transcript for this repository records {len(comps)} compaction(s), the last "
+            causes.append(f"the newest transcript for this repository records {len(comps)} compaction(s), the last "
                            f"({trig}) replacing {pre or '?'} tokens with {post_ or '?'}; if that is your session, your "
                            "summary is recalled, not observed (SE1/A11)")
     elif ctx:
@@ -901,11 +900,9 @@ def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk
                        + ("; an hour idle at 200k+ compacts it" if ctx >= 150_000 and attended != "0" else ""))
     free, total = disk(repo)
     if free < NO_DISK_GB:
-        fragile = True
         refuse.append(f"disk: {free:.1f} GB free of {total:.0f}; a write can fail now")
     elif free < LOW_DISK_GB:
-        fragile = True
-        reasons.append(f"disk low: {free:.1f} GB free of {total:.0f}")
+        causes.append(f"disk low: {free:.1f} GB free of {total:.0f}")
     else:
         reasons.append(f"disk {free:.0f} GB free of {total:.0f}")
     claude_dir = Path.home() / ".claude" / "projects"
@@ -914,13 +911,15 @@ def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk
         if size is not None:
             reasons.append(f"transcripts in ~/.claude/projects: {size / 1e9:.1f} GB, and growing")
     torn = torn_state(repo, today)
-    if torn:
-        fragile = True
-        reasons.append("torn state already here: " + "; ".join(torn))
+    fragile = bool(causes or refuse)
     verdict = "refused" if refuse else ("fragile" if fragile else "robust")
-    lines.append(f"se --post · {dt.datetime.now():%Y-%m-%d %H:%M} · {repo.name} · session: {verdict.upper()}")
+    lines.append(f"se --post · {dt.datetime.now():%Y-%m-%d %H:%M} · {repo.name} · session: {verdict.upper()}"
+                 + (" · repository: TORN" if torn else ""))
     for r in refuse:
         lines.append(f"  - REFUSED, a missing precondition (SE1/T2): {r}. Free space before doing anything that writes.")
+    lines += [f"  ! {c}" for c in causes]  # what made the session fragile
+    if torn:
+        lines.append("  ! torn state already here: " + "; ".join(torn))
     lines += [f"  - {r}" for r in reasons]
     if fragile:
         lines.append("rules for this session (SE1/U7, SE1/W11, SE1/A11): assume it will be cut, and leave the repository fine "
@@ -938,14 +937,19 @@ def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk
         awake = stay_awake(platform) if src != "none" and not prevented else None
         if awake:
             lessen.append(awake)
-        if not container:
+        if not container and not ssh and (not mux or src == "battery" or sleeps):
             lessen.append("a remote host where the session survives this machine")
         if free < LOW_DISK_GB:
             lessen.append("free disk space" + ("; transcripts under ~/.claude/projects are the usual growth" if claude else ""))
-        if claude:
+        if claude and compacted:
             lessen.append("for a long session, `idleCompaction: false` (Claude Code; cost: the next message after an hour reprocesses the whole context)")
-        lines.append("to lessen it, once, for the human: " + "; ".join(lessen) + ".")
-    else:
+        if lessen:
+            lines.append("to lessen it, once, for the human: " + "; ".join(lessen) + ".")
+    if torn:
+        lines.append("rules for the torn work (SE1/U7): treat it as unfinished until shown otherwise; finish it, or, if you may "
+                     "commit, commit it or stash it with a message that says it is torn; if you may not, say in your report "
+                     "what is torn. The session is not in danger because of it.")
+    if not fragile and not torn:
         lines.append("ordinary rules apply; the hand-off checklist still does.")
     return lines, verdict
 
@@ -1017,7 +1021,8 @@ def python_kind():
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="se", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--doctor", action="store_true", help="check the repository (the default)")
-    ap.add_argument("--post", action="store_true", help="the session's power-on self test")
+    ap.add_argument("--post", action="store_true", help="the session's power-on self test: FRAGILE means the session may be cut or its memory is a summary, TORN means "
+                    "the repository holds unfinished work; each cause is marked !, and its remedy follows")
     ap.add_argument("--hook", action="store_true", help="print the SessionStart entry for --post")
     ap.add_argument("--write", action="store_true", help="with --hook: merge it into .claude/settings.json")
     ap.add_argument("--self", dest="self_", action="store_true", help="in the guide's checkout: the embedded hash is current")
