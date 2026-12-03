@@ -28,12 +28,16 @@ yours.
 
 [Changes on main since v1.7](https://github.com/wmacevoy/software-engineering/compare/v1.7...main)
 
-**For copies:** nothing to re-copy but `se.py` itself, whenever you next do.
+**For copies:** re-copy `se.py`, and label your check command **The full check:** if it is not labeled.
 
 ### Also changed
 
 - `se --post` knows shpool, which keeps a shell across a dropped connection, by `SHPOOL_SESSION_NAME`; seen under it
   on Linux (issue #16).
+- `se --post` marks each cause of FRAGILE with `!` and gives only that cause's remedy. Unfinished work in the repository now reads
+  TORN, beside the session's verdict, and no longer makes the session FRAGILE (issue #9).
+- `se --doctor` takes the check command only from a line labeled **The full check:**. A repository guide that passed on a guess now
+  reads *none yet* until it has that label (issue #11).
 
 ## v1.7 — 2026-11-05
 
@@ -144,7 +148,7 @@ since its citations row may be failing on lines that are not its own.
 principle, AGENTS.md, or template changed; copies at v1.4 are current. No review by another family
 for this patch: it changes no guide text.
 
-**For copies:** nothing to re-copy but `se.py` itself, whenever you next do.
+**For copies:** re-copy `se.py`, and label your check command **The full check:** if it is not labeled.
 
 ### Also changed
 
