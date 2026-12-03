@@ -844,7 +844,9 @@ def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk
     claude = bool(env.get("CLAUDECODE"))
     runner = "Claude Code" if claude else "a runner that is not Claude Code (not inspected)"
     # Zellij sets ZELLIJ to "0", so this asks whether it is set, not whether it reads true.
-    mux = next((name for var, name in (("TMUX", "tmux"), ("STY", "screen"), ("ZELLIJ", "Zellij")) if env.get(var)), None)
+    # shpool keeps only the shell, with no panes or windows, and names its session in SHPOOL_SESSION_NAME.
+    mux = next((name for var, name in (("TMUX", "tmux"), ("STY", "screen"), ("ZELLIJ", "Zellij"),
+                                       ("SHPOOL_SESSION_NAME", "shpool")) if env.get(var)), None)
     ssh = bool(env.get("SSH_CONNECTION") or env.get("SSH_TTY"))
     container = Path("/.dockerenv").exists() or bool(env.get("CI")) or bool(env.get("GITHUB_ACTIONS")) \
         or "docker" in read("/proc/1/cgroup") or "containerd" in read("/proc/1/cgroup")
@@ -854,10 +856,10 @@ def post(repo, hook_input=None, env=None, power=default_power, disk=default_disk
         reasons.append("container or CI: robust, and no human to ask")
     elif ssh and not mux:
         fragile = True
-        reasons.append("over SSH with no tmux, screen, or Zellij: a dropped connection likely ends this session (inferred from the terminal, not from the runner)")
+        reasons.append("over SSH with no tmux, screen, Zellij, or shpool: a dropped connection likely ends this session (inferred from the terminal, not from the runner)")
     elif not mux:
         fragile = True
-        reasons.append("a local terminal with no tmux, screen, or Zellij: a closed lid or a crash likely ends this session (inferred from the terminal, not from the runner)")
+        reasons.append("a local terminal with no tmux, screen, Zellij, or shpool: a closed lid or a crash likely ends this session (inferred from the terminal, not from the runner)")
     else:
         reasons.append(f"under a multiplexer ({mux}): terminal processes survive a dropped connection or a closed window; what the runner itself keeps is not inspected")
     src, pct, prevented = power()

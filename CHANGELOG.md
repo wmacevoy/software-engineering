@@ -24,6 +24,17 @@ the checker holds a patch to that.
 **If you keep a copy** of AGENTS.md or the templates, read *For copies* in each release newer than
 yours.
 
+## v1.8 — unreleased
+
+[Changes on main since v1.7](https://github.com/wmacevoy/software-engineering/compare/v1.7...main)
+
+**For copies:** nothing to re-copy but `se.py` itself, whenever you next do.
+
+### Also changed
+
+- `se --post` knows shpool, which keeps a shell across a dropped connection, by `SHPOOL_SESSION_NAME`; seen under it
+  on Linux (issue #16).
+
 ## v1.7 — 2026-11-05
 
 [Full diff from v1.6](https://github.com/wmacevoy/software-engineering/compare/v1.6...v1.7) ·
