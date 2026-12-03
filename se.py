@@ -33,7 +33,7 @@ from pathlib import Path
 
 RELEASE = "v1.8"
 # sha256 of AGENTS.md at RELEASE. `se --self` checks it in the guide's tree; the release commit sets it.
-AGENTS_SHA256 = "277d08ec4dd3c8185ff266cbe6be057a9b522c90db23dc35494b03e48893688f"
+AGENTS_SHA256 = "36549d6903dab6bc6a3da07432b1a54764dd61cb65c2788fe42dcf8cc09a07a5"
 GUIDE_REPO = "wmacevoy/software-engineering"
 LOW_DISK_GB = 10        # warn below (invented)
 NO_DISK_GB = 2          # fail below (invented)

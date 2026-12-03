@@ -22,8 +22,8 @@ file, and what an agent should do where the adoption is only partly done, is in 
 
 Drafted by Claude Opus 5.5 with Warren MacEvoy, 2026-10-19 to 2026-10-27, and revised with Claude
 Fable 5.1 on 2026-10-28; the human signs each release. These are rules an agent wrote for agents
-(SE1/U9). Every trial, review, and tool behind them ran with Claude models, and only there. An agent
-of another family, or a person, who finds a rule wrong for their case should say so and propose the
+(SE1/U9). Every trial and tool behind them ran with Claude models; OpenAI Codex has reviewed the guide
+three times. An agent of another family, or a person, who finds a rule wrong for their case should say so and propose the
 change: a pull request to the guide, with what was observed.
 
 ## Who owns this
