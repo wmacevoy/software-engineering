@@ -241,7 +241,7 @@ And one question at the end: *what can we delete?* ([SE1/D12](05-design.md#d12))
 
 ### <a id="w10"></a>SE1/W10. Keep the working set in the repository
 
-*Changed in v1.8 (unreleased).*
+*Changed in v1.8 (2026-12-03).*
 
 > **Quick:** REQUIREMENTS_vX, DESIGN_vX, QUEUE, FINDINGS: in the repository, versioned with the code, not in a wiki or chat. QUEUE is the shared cursor so two workers do not take one task; FINDINGS is the ledger only reality writes.
 
@@ -328,7 +328,7 @@ refactor's tests must have been seen to fail — [SE1/T3](06-testing.md#t3)).
 
 ### <a id="w12"></a>SE1/W12. Joining late: rebuild the working set, and mark what you inferred
 
-*Changed in v1.8 (unreleased).*
+*Changed in v1.8 (2026-12-03).*
 
 > **Quick:** Rebuilding a working set from code invents reasons. Write what the code observably does, citing the code and never prose, as requirements marked (inferred) until someone who can decide confirms; design from structure, reasons with a source or (inferred); FINDINGS from reverts and hotfixes; QUEUE from untested requirements; have someone who did not write it check it and interview you; read it back.
 

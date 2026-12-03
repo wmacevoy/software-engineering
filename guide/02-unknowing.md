@@ -213,7 +213,7 @@ nothing about the new work. Wrong if a session with no task finds nothing a task
 
 ### <a id="u9"></a>SE1/U9. Rules change: a rule says who made it, when, and what would show it wrong
 
-*Changed in v1.8 (unreleased).*
+*Changed in v1.8 (2026-12-03).*
 
 > **Quick:** A rule reads the same whether measured, decided, or guessed. Beside one you will rely on, say who claims it, since when, and what would show it wrong. Doubt the newest first; supersede a wrong one with its reason, never edit silently. A recorded decision is a starting point, not a wall: hold it by its reason, say when it does not fit, and neither stay silent nor quietly break it.
 

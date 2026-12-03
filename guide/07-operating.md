@@ -263,7 +263,7 @@ condition, not a moment. So:
 
 ### <a id="o8"></a>SE1/O8. Secure by default
 
-*Changed in v1.8 (unreleased).*
+*Changed in v1.8 (2026-12-03).*
 
 > **Quick:** Least privilege per component and key. Secrets never in the repository, prompts, or logs; refer by name; a leaked one is rotated. Authorize every request on the server. A missing secret is an exit code, not a default. An agent may send what it reads to a provider: check the training setting. Demonstrate the threat model's attacks before trusting the defense.
 

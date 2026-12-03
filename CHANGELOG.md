@@ -15,7 +15,7 @@ factory ([SE1/U7](guide/02-unknowing.md#u7)), so every change is visible in thre
 
 `tools/check.py` keeps the three in step, and compares every principle with the last release tag:
 one whose text changed must have a marker for a later release, or — for wording only — be named
-under that release's *Also changed*. Work toward a release goes under `## v1.8 — unreleased`; give it
+under that release's *Also changed*. Work toward a release goes under `## v1.9 — unreleased`; give it
 a date when you tag it. Within SE1, a minor release may add principles, reword them, or extend what
 they ask; it never moves an ID ([principle index](README.md#principle-index)). A patch release
 (`v1.2.1`) changes no principle, no AGENTS.md, and no template: copies keep the minor's label, and
@@ -24,11 +24,12 @@ the checker holds a patch to that.
 **If you keep a copy** of AGENTS.md or the templates, read *For copies* in each release newer than
 yours.
 
-## v1.8 — unreleased
+## v1.8 — 2026-12-03
 
-[Changes on main since v1.7](https://github.com/wmacevoy/software-engineering/compare/v1.7...main)
+[Full diff from v1.7](https://github.com/wmacevoy/software-engineering/compare/v1.7...v1.8) ·
+106 principles, 2 new and 4 changed in meaning. Reviewed by OpenAI Codex before release, with no planted defects.
 
-**For copies:** re-copy AGENTS.md, QUICKREF.md, `se.py`, and the templates, and vendor CHECKLISTS.md too. Label your check command
+**For copies:** re-copy AGENTS.md, QUICKREF.md, `se.py`, and the templates, which now link to v1.8, and vendor CHECKLISTS.md too. Label your check command
 **The full check:** if it is not labeled. Move the working set to `dev/docs/` when you like: `docs/` still passes, with a warning
 where the doctor sees a site built from it. Fill in *Training setting*; on a consumer Claude account `se` now asks Anthropic for
 the setting at each start, with your login token.

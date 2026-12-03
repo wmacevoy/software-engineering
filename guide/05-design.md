@@ -433,7 +433,7 @@ cannot be delegated, and capable agents make it more important rather than less
 
 ### <a id="d14"></a>SE1/D14. Choose the fundamental shape from the problem, and make it predict
 
-*New in v1.8 (unreleased).*
+*New in v1.8 (2026-12-03).*
 
 > **Quick:** Requirements are unknowing in the world; the fundamental shape is unknowing in software, and a fluent wrong one passes every check. Read it off the problem: who owns the state, whose model it is, what differs only in data, where a rule would live. Each item names its force and what it refuses; a pattern's name is a claim to test. Before building, get a rival written without seeing yours, and predict where five changes land.
 
@@ -504,7 +504,7 @@ than the pattern's name did.
 
 ### <a id="d15"></a>SE1/D15. Prefer Claim-Boundary Domains: a vocabulary, a boundary, and claims
 
-*New in v1.8 (unreleased).*
+*New in v1.8 (2026-12-03).*
 
 > **Quick:** Unless there is a reason not to, build from Claim-Boundary Domains; a simple thing is one small one. Each is a small precise vocabulary, a boundary (its API or ABI), and claims written in that vocabulary about that boundary. Use one through its boundary and claims, never its inside. A claim on a vague word cannot be shown false, and every added word makes claims costlier to check.
 

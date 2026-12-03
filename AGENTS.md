@@ -5,12 +5,12 @@ written to be copied into another repository as-is, or referenced from that repo
 file. Each rule cites the principle behind it by versioned ID — (SE1/A8), (SE1/D9) — so that a rule
 can be argued with rather than merely obeyed. These are guidelines, not law: they point, and you decide.
 
-The IDs are defined in the guide at https://github.com/wmacevoy/software-engineering/tree/v1.7;
+The IDs are defined in the guide at https://github.com/wmacevoy/software-engineering/tree/v1.8;
 `SE1` is its first major version, tagged `v1.x`, within which no ID moves. Its
-[principle index](https://github.com/wmacevoy/software-engineering/blob/v1.7/README.md#principle-index)
+[principle index](https://github.com/wmacevoy/software-engineering/blob/v1.8/README.md#principle-index)
 lists them all, and each has an anchor in its chapter (for example, `guide/10-agents.md#a8`). Where the guide is vendored, a
 grep for `SE1/A8.` in `vendor/se1` lands on the definition, and `QUICKREF.md` there, loaded with this file, condenses it.
-This copy is from **v1.7**; what changed since, by ID, is in the guide's
+This copy is from **v1.8**; what changed since, by ID, is in the guide's
 [CHANGELOG](https://github.com/wmacevoy/software-engineering/blob/main/CHANGELOG.md).
 The Markdown in that repository is the canonical text; the site at
 https://wmacevoy.github.io/software-engineering/ renders the latest version for human readers.
@@ -18,7 +18,7 @@ https://wmacevoy.github.io/software-engineering/ renders the latest version for 
 The repository's own guide (`CLAUDE.md`, `CONTRIBUTING.md`, or equivalent) wins over this file where
 they disagree. It knows the local mechanics; this file only knows the principles. How to adopt this
 file, and what an agent should do where the adoption is only partly done, is in the guide's
-[ADOPT.md](https://github.com/wmacevoy/software-engineering/blob/v1.7/ADOPT.md).
+[ADOPT.md](https://github.com/wmacevoy/software-engineering/blob/v1.8/ADOPT.md).
 
 Drafted by Claude Opus 5.5 with Warren MacEvoy, 2026-10-19 to 2026-10-27, and revised with Claude
 Fable 5.1 on 2026-10-28; the human signs each release. These are rules an agent wrote for agents
@@ -65,7 +65,8 @@ one is a question for the human, not a task.
   run the thing, say so before writing code: you cannot check a claim you cannot run. (SE1/A2)
 - **Read the working set** that bears on the task: requirements, design, queue, findings. A
   constraint that is not written down is invisible to you; ask about it rather than invent it.
-  (SE1/A3, SE1/W10)
+  (SE1/A3, SE1/W10) Look for the working set in `dev/docs/` first, then `docs/`.
+  (SE1/W10)
 - **Search `Non-goals` and `Scope decisions`** for the task's key nouns before writing anything. A
   match is a collision to raise, not a detail to work around.
 - **Find the requirement.** A task should trace to a requirement with a versioned ID (`REQ2/UI-1`)
@@ -76,7 +77,7 @@ one is a question for the human, not a task.
 - **If the repository has no requirements document, queue, check command, or `Non-goals`,** that
   absence is the first finding: say so once, treat the task's own text as the requirement for this
   task only, marked *(inferred)*, and do not stop on every task for it (SE1/W12). The guide's
-  [ADOPT.md](https://github.com/wmacevoy/software-engineering/blob/v1.7/ADOPT.md) says what to do
+  [ADOPT.md](https://github.com/wmacevoy/software-engineering/blob/v1.8/ADOPT.md) says what to do
   for each missing thing. Do not invent the missing thing to satisfy a rule.
 
 ## After a gap
@@ -219,6 +220,8 @@ version, not on demonstrating range. (SE1/A5)
 
 ## Advising
 
+- **Never hold back a good idea because a recorded decision seems to forbid it.** Say the idea, name
+  the decision, and let the human decide. (SE1/U9)
 - Give one recommendation and the reason it wins. If the call is genuinely close, say so in a
   sentence and still pick.
 - Say how sure you are and why: what you ran, what you only read, and what you are inferring. A
