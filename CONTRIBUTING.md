@@ -71,7 +71,7 @@ guide that [SE1/W10](guide/08-work.md#w10) asks for; the guide itself is in `gui
 - **The guide:** `guide/` (ten chapters), `README.md` (the argument and the principle index),
   `GLOSSARY.md`, `CHECKLISTS.md`, `READING.md`, `GAPS.md` (where the principles fell short in the
   field), `CHANGELOG.md` (what each release changed, by ID).
-- **This repository's working set:** `dev/docs/REQUIREMENTS_v8.md`,
+- **This repository's working set:** `dev/docs/REQUIREMENTS_v9.md`,
   `dev/docs/DESIGN_v2.md`, `dev/docs/QUEUE.md`, `dev/docs/FINDINGS.md`. `dev/` is left out of the site. The requirements were read off the repository on 2026-10-28
   and are marked *(inferred)* until the author confirms them ([SE1/W12](guide/08-work.md#w12)).
 - **For adopters:** `AGENTS.md`, `ADOPT.md`, `templates/`, and `se`, `se.py`, `se.ps1`, all copied

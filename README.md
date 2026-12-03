@@ -83,7 +83,7 @@ repository, make it load at every start, and start the working set from the temp
 | [GAPS.md](GAPS.md)                 | where the guide fell short in the field, and how each gap was closed |
 | [archive/](archive/README.md)      | the sources behind the claims: URL, date, checksum, and the passage relied on |
 | [QUICKREF.md](QUICKREF.md)         | one line per principle, extracted from the guide, loaded by every working agent |
-| `dev/docs/`                        | this repository's own working set: [REQUIREMENTS_v8](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/REQUIREMENTS_v8.md), [DESIGN_v2](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/DESIGN_v2.md), the [QUEUE](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/QUEUE.md), and [FINDINGS](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/FINDINGS.md) |
+| `dev/docs/`                        | this repository's own working set: [REQUIREMENTS_v9](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/REQUIREMENTS_v9.md), [DESIGN_v2](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/DESIGN_v2.md), the [QUEUE](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/QUEUE.md), and [FINDINGS](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/FINDINGS.md) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | this repository's guide: how to run, check, and reset it, the release procedure, and where things are |
 
 ## The running example
