@@ -241,7 +241,7 @@ And one question at the end: *what can we delete?* ([SE1/D12](05-design.md#d12))
 
 ### <a id="w10"></a>SE1/W10. Keep the working set in the repository
 
-*Since v1.0 (2026-10-20).*
+*Changed in v1.8 (unreleased).*
 
 > **Quick:** REQUIREMENTS_vX, DESIGN_vX, QUEUE, FINDINGS: in the repository, versioned with the code, not in a wiki or chat. QUEUE is the shared cursor so two workers do not take one task; FINDINGS is the ledger only reality writes.
 
@@ -263,7 +263,8 @@ chat, not in a notebook:
 - **`FINDINGS` is the K2/K3 ledger**, and the only one reality writes. A fact discovered at full
   price and not written down gets rediscovered at full price.
 
-Put them in `docs/` unless the repository already has a convention, and say where in the
+Put them in `dev/docs/` unless the repository already has a convention: they decide, they are for
+developers, and `docs/` is what gets published. Say where in the
 **repository guide** — the `CONTRIBUTING.md` (or equivalent) that tells a newcomer, human or agent,
 how to build, run, test, and reset the system ([SE1/A2](10-agents.md#a2)).
 
@@ -326,9 +327,9 @@ refactor's tests must have been seen to fail — [SE1/T3](06-testing.md#t3)).
 
 ### <a id="w12"></a>SE1/W12. Joining late: rebuild the working set, and mark what you inferred
 
-*Since v1.0 (2026-10-20).*
+*Changed in v1.8 (unreleased).*
 
-> **Quick:** Rebuilding a working set from code invents reasons. Write what the code observably does as requirements marked (inferred) until someone who can decide confirms; design from structure, reasons with a source or (inferred); FINDINGS from reverts and hotfixes; QUEUE from untested requirements; read it back.
+> **Quick:** Rebuilding a working set from code invents reasons. Write what the code observably does, citing the code and never prose, as requirements marked (inferred) until someone who can decide confirms; design from structure, reasons with a source or (inferred); FINDINGS from reverts and hotfixes; QUEUE from untested requirements; have someone who did not write it check it and interview you; read it back.
 
 Most projects meet this guide with code already written. The working set can be rebuilt from the
 code and its history, but the rebuild has a trap: it invents reasons. A commit says what changed;
@@ -337,13 +338,19 @@ code and its history, but the rebuild has a trap: it invents reasons. A commit s
 
 1. **Requirements from behavior.** Write what the code observably does today as numbered
    requirements, each marked *(inferred)* until someone who can decide confirms it — as invented
-   numbers are marked *(invented)*.
+   numbers are marked *(invented)*. Each cites the code that shows the behavior (`path:line`). Prose
+   is a lead, never a source: a README says what someone meant.
 2. **Design from structure; reasons from evidence.** Record components and state as they are. Give
    each decision its source — a commit, an issue, a person — or mark the reason *(inferred)*.
 3. **`FINDINGS` from history.** Reverts, hotfixes, and fixes of fixes are findings nobody wrote down.
 4. **`QUEUE` from the gaps.** Every requirement with no test is a queue item, not a failure; so is
    every inherited claim nobody has measured — a footprint, a speed, "runs under the sanitizer."
-5. **Read it back** ([SE1/H6](09-people.md#h6)). The *(inferred)* marks are the questions.
+5. **Have it checked by someone who did not write it.** They confirm each requirement against the
+   code it cites, then interview the writer against these guidelines
+   ([ADOPT](../ADOPT.md#the-adoption-review)). In one project 8 of 23 reconstructed requirements were
+   false or overstated, and fresh readers found them
+   ([GAPS](../GAPS.md#field-report-packard-power-rankings-2026-10-30)).
+6. **Read it back** ([SE1/H6](09-people.md#h6)). The *(inferred)* marks are the questions.
 
 A reconstruction that marks nothing as inferred is claiming more than it knows.
 

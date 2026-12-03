@@ -27,9 +27,11 @@ it short and true: a change that makes a line here untrue updates it in the same
 Constraints the code cannot show: _for example, no code from GPL sources; `gen/` is generated, never
 edited; a change in a requirement's meaning is a new version._
 
+- **Training setting:** _off, or any_ — _whether the account an agent runs under may let what it reads train a model_
+
 ## Where things are
 
-- **Working set:** `docs/` — `REQUIREMENTS_vX`, `DESIGN_vX`, `QUEUE`, `FINDINGS`
+- **Working set:** `dev/docs/` — `REQUIREMENTS_vX`, `DESIGN_vX`, `QUEUE`, `FINDINGS`
   ([SE1/W10](https://github.com/wmacevoy/software-engineering/blob/v1.7/guide/08-work.md#w10))
 - **Agents:** read `AGENTS.md` in this repository (copied from the
   [guide](https://github.com/wmacevoy/software-engineering/blob/v1.7/AGENTS.md)) and this file before acting.

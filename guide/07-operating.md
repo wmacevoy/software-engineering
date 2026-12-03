@@ -263,9 +263,9 @@ condition, not a moment. So:
 
 ### <a id="o8"></a>SE1/O8. Secure by default
 
-*Since v1.0 (2026-10-20).*
+*Changed in v1.8 (unreleased).*
 
-> **Quick:** Least privilege per component and key. Secrets never in the repository, prompts, or logs; refer by name; a leaked one is rotated. Authorize every request on the server. A missing secret is an exit code, not a default. Demonstrate the threat model's attacks before trusting the defense.
+> **Quick:** Least privilege per component and key. Secrets never in the repository, prompts, or logs; refer by name; a leaked one is rotated. Authorize every request on the server. A missing secret is an exit code, not a default. What an agent reads, its provider receives: check the training setting. Demonstrate the threat model's attacks before trusting the defense.
 
 The threat model says who the adversary is ([SE1/R8](04-requirements.md#r8)); these defaults make
 the common attacks expensive before anyone has to be clever:
@@ -282,6 +282,8 @@ the common attacks expensive before anyone has to be clever:
   ([SE1/T2](06-testing.md#t2)).
 - **Dependencies are trust** ([SE1/O2](#o2)). Prefer few, maintained ones; know which you have;
   update them on a schedule.
+- **What an agent reads, its provider receives**, under that account's terms. Where a setting decides
+  whether it may train a model, check the setting rather than remember it; unknown is not off.
 - **Demonstrate the attacks in your threat model** before trusting the defense
   ([SE1/T8](06-testing.md#t8)).
 

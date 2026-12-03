@@ -28,7 +28,10 @@ yours.
 
 [Changes on main since v1.7](https://github.com/wmacevoy/software-engineering/compare/v1.7...main)
 
-**For copies:** re-copy `se.py`, and label your check command **The full check:** if it is not labeled.
+**For copies:** re-copy AGENTS.md, QUICKREF.md, `se.py`, and the templates, and vendor CHECKLISTS.md too. Label your check command
+**The full check:** if it is not labeled. Move the working set to `dev/docs/` when you like: `docs/` still passes, with a warning
+where the doctor sees a site built from it. Fill in *Training setting*; on a consumer Claude account `se` now asks Anthropic for
+the setting at each start, with your login token.
 
 ### New
 
@@ -36,6 +39,14 @@ yours.
   trial.
 - [SE1/D15](guide/05-design.md#d15) Prefer Claim-Boundary Domains: a vocabulary, a boundary, and claims. A preference, not a law.
   Thin evidence, and no review by another family.
+
+### Changed
+
+- [SE1/U9](guide/02-unknowing.md#u9) A recorded decision is a starting point, not a wall ([GAPS](GAPS.md#field-report-a-decision-held-as-a-wall-2026-11-28)).
+- [SE1/O8](guide/07-operating.md#o8) What an agent reads, its provider receives; check the training setting ([GAPS](GAPS.md#decided-without-a-trial-the-training-setting-2026-12-03)).
+- [SE1/W10](guide/08-work.md#w10) The working set goes in `dev/docs/`, because `docs/` is published (issue #15).
+- [SE1/W12](guide/08-work.md#w12) A reconstructed requirement cites code, and someone who did not write it checks it and interviews the
+  writer ([GAPS](GAPS.md#field-report-packard-power-rankings-2026-10-30)).
 
 ### Also changed
 
@@ -45,6 +56,11 @@ yours.
   TORN, beside the session's verdict, and no longer makes the session FRAGILE (issue #9).
 - `se --doctor` takes the check command only from a line labeled **The full check:**. A repository guide that passed on a guess now
   reads *none yet* until it has that label (issue #11).
+- ADOPT.md takes two sessions and ends with [the adoption review](ADOPT.md#the-adoption-review) (issues #4 and #5). `se --doctor`
+  reports whether its verdict is recorded, and says that its rows check form and not truth.
+- `se --post` and `se --doctor` report the account's training setting, by an undocumented call; anything unexpected reads *unknown*
+  (issue #10).
+- The glossary has *Claim* and *Claim-Boundary Domain*, and READING.md has Evans.
 
 ## v1.7 — 2026-11-05
 

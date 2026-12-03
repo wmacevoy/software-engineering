@@ -213,9 +213,9 @@ nothing about the new work. Wrong if a session with no task finds nothing a task
 
 ### <a id="u9"></a>SE1/U9. Rules change: a rule says who made it, when, and what would show it wrong
 
-*New in v1.2 (2026-10-28).*
+*Changed in v1.8 (unreleased).*
 
-> **Quick:** A rule reads the same whether measured, decided, or guessed. Beside one you will rely on, say who claims it, since when, and what would show it wrong. Doubt the newest first; supersede a wrong one with its reason, never edit silently.
+> **Quick:** A rule reads the same whether measured, decided, or guessed. Beside one you will rely on, say who claims it, since when, and what would show it wrong. Doubt the newest first; supersede a wrong one with its reason, never edit silently. A recorded decision is a starting point, not a wall: hold it by its reason, say when it does not fit, and neither stay silent nor quietly break it.
 
 People learn, rules change, and what is is not what was. A rule is anything that tells a person or
 an agent what to do: a requirement, a scope decision, a convention, a line in an agent file, a
@@ -246,6 +246,12 @@ the same three medicines:
   citations do not vote. A rule found wrong is superseded with its reason, never silently edited,
   so the next reader meets the correction ([SE1/R10](04-requirements.md#r10), extended from
   requirements to every rule).
+
+**A recorded decision is a starting point, not a wall.** Once written, a person's firm choice, a
+passing remark, and an agent's guess look alike. So hold each one by its reason. If the reason does
+not fit the case, or none was written, say so and suggest what you think is better. Do not stay
+silent because of it, and do not quietly break it. When you record a decision, write its reason and
+where it stops applying.
 
 > **Ask:** "Which rule here changed last, who measured it, and what would show it wrong?"
 

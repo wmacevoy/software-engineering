@@ -3,7 +3,7 @@
 How to make a repository one that follows this guide, and what an agent should do in one where the
 adoption is only partly done. Adopting means five things: [AGENTS.md](AGENTS.md) loaded into every
 agent session at its start; a repository guide that says how to build, run, test, and reset the
-system; the working set in `docs/`; one check command that CI runs; and a definition of done. Most
+system; the working set in `dev/docs/` (a repository that has it in `docs/` still passes); one check command that CI runs; and a definition of done. Most
 adoptions start with code already written ([SE1/W12](guide/08-work.md#w12)), so most of the working
 set is rebuilt from the code and marked *(inferred)* until a person confirms it. The words used
 here are defined in [GLOSSARY.md](GLOSSARY.md). The guide's `se` runs this checklist: copy `se`,
@@ -16,7 +16,9 @@ mind, and tell us.
 
 ## For the owner
 
-In order. Each step is small, and the repository is better after any of them than before.
+In order. Each step is small, and the repository is better after any of them than before. **Use two sessions:** install (steps
+1 to 3), then start a fresh session, confirm with the phrase test in step 2 that the agreement is loaded, and do the rest there.
+The session that writes the requirements is the one that most needs it.
 
 1. **Vendor the guide as a quick reference, and copy AGENTS.md out of it.** A guide that is somewhere else does not get
    looked at, by a person or an agent, and nobody notices what it says; here, a grep for `SE1/D5.` lands on the definition.
@@ -25,7 +27,7 @@ In order. Each step is small, and the repository is better after any of them tha
    ```sh
    git clone --depth 1 --branch <release> https://github.com/wmacevoy/software-engineering.git ../se1
    mkdir -p vendor/se1
-   cp -r ../se1/guide ../se1/README.md ../se1/GLOSSARY.md ../se1/LICENSE ../se1/AGENTS.md ../se1/QUICKREF.md vendor/se1/
+   cp -r ../se1/guide ../se1/README.md ../se1/GLOSSARY.md ../se1/CHECKLISTS.md ../se1/LICENSE ../se1/AGENTS.md ../se1/QUICKREF.md vendor/se1/
    cp vendor/se1/AGENTS.md .
    ```
 
@@ -76,9 +78,9 @@ In order. Each step is small, and the repository is better after any of them tha
    the check cannot check its own claim. If there is no check yet, the guide says "none yet": that
    is true, and a queue item.
 
-4. **Create `docs/` and the working set** from the templates: `REQUIREMENTS_v1`, `DESIGN_v1`,
+4. **Create `dev/docs/` and the working set** from the templates: `REQUIREMENTS_v1`, `DESIGN_v1`,
    `QUEUE`, `FINDINGS` ([SE1/W10](guide/08-work.md#w10)). On an existing codebase, rebuild them in
-   the order [SE1/W12](guide/08-work.md#w12) gives: requirements from behavior, design from
+   the order [SE1/W12](guide/08-work.md#w12) gives: requirements from behavior, each citing the code that shows it (`path:line`, never prose), design from
    structure, findings from history, queue from the gaps; every requirement and reason nobody
    stated is marked *(inferred)*. A reconstruction that marks nothing is claiming more than it
    knows. `Non-goals` and `Scope decisions` may be short, but they must exist, because AGENTS.md
@@ -90,11 +92,11 @@ In order. Each step is small, and the repository is better after any of them tha
    | AGENTS.md says                 | In this repository                                           |
    | ------------------------------ | ------------------------------------------------------------ |
    | the repository guide           | `CONTRIBUTING.md`                                            |
-   | the queue                      | `docs/QUEUE.md`, or the issue tracker, if that is the cursor |
-   | findings                       | `docs/FINDINGS.md`                                           |
+   | the queue                      | `dev/docs/QUEUE.md`, or the issue tracker, if that is the cursor |
+   | findings                       | `dev/docs/FINDINGS.md`                                       |
    | the check command              | `_command_`; success prints `_line_`                         |
    | the handoff check              | `_script or hook_`, or "none yet"                            |
-   | `Non-goals`, `Scope decisions` | sections of `docs/REQUIREMENTS_vX.md`                        |
+   | `Non-goals`, `Scope decisions` | sections of `dev/docs/REQUIREMENTS_vX.md`                    |
 
 6. **Name the client, or the proxy.** When the client is the maintainer, the users are real and
    never in the room. Name who stands in for them (the issue tracker, a downstream maintainer, a
@@ -114,6 +116,42 @@ In order. Each step is small, and the repository is better after any of them tha
    short. A check that has not been seen to fire on a real compaction is a K3 factory
    ([SE1/U7](guide/02-unknowing.md#u7)), so the loaded rule is the floor, and the check is not a
    substitute for it.
+
+9. **Have the adoption reviewed** ([SE1/W12](guide/08-work.md#w12)). Adoption is not finished until
+   [the adoption review](#the-adoption-review) has happened and you have recorded your verdict.
+
+## The adoption review
+
+A reviewer who did not do the migration interviews the one who did, against the guidelines. You, the
+owner, start it, in a fresh session or with a person, and paste the prompt below, so the migrating
+agent does not brief its own reviewer. If the migrating session is gone or was compacted, a new
+session answers from the repository, and what it cannot answer is a finding. You carry questions and
+answers between the two, or let one session message the other. The interview is untried; what was
+seen once is that independent readers found false requirements
+([GAPS](GAPS.md#field-report-packard-power-rankings-2026-10-30)).
+
+> You did not do this migration. Read the guide in `vendor/se1/` and then the code before asking
+> anything.
+>
+> 1. Check every requirement marked *(inferred)* against the code it cites. Open each one.
+> 2. Interview the one who migrated, chapter by chapter, choosing the principles that matter most
+>    here. Always ask:
+>    - What fear does each safeguard retire, and does it retire the risk or only the fear? (SE1/P4)
+>    - What here could say "fine" while it is wrong? (SE1/U7)
+>    - What happens when each input is absent, late, wrong, or lying? (SE1/R6)
+>    - What cannot be undone? (SE1/W4)
+>    - Who may see or do what, and what enforces it? (SE1/R8, SE1/O8)
+>    - What are each domain's words, and what does it claim in them? Could someone use it correctly
+>      from those alone? If this project chose another structure, why? (SE1/D15)
+> 3. Every answer cites `path:line`, and you open it. "Nowhere" needs a reason: decided elsewhere
+>    (cite it), does not apply (say why), known and not done, or never considered.
+> 4. Report only what would change what someone does. "Nothing to change" is a real answer. Gaps go
+>    to QUEUE as proposals; surprises go to FINDINGS.
+> 5. Recommend a verdict. Do not give one, and do not write the verdict line: that is the owner's.
+
+Read the result, then record your verdict in FINDINGS on one line, in this form, with your name and
+the date: `Adoption review verdict: pass, by _name_, _YYYY-MM-DD_` (or `fail`). Until it is there the
+doctor says "none recorded". The doctor sees only the line, not whether the review was any good.
 
 ## For the agent, in a repository that is only partly adopted
 
@@ -151,7 +189,7 @@ the missing thing to satisfy a rule.
       ([SE1/A11](guide/10-agents.md#a11))
 - [ ] The repository guide names the check command, what success prints, and how to reset.
       ([SE1/A2](guide/10-agents.md#a2))
-- [ ] `docs/` holds the working set; everything reconstructed is marked *(inferred)*.
+- [ ] `dev/docs/` holds the working set; everything reconstructed is marked *(inferred)* and cites code.
       ([SE1/W10](guide/08-work.md#w10), [SE1/W12](guide/08-work.md#w12))
 - [ ] `Non-goals` and `Scope decisions` exist, even if short.
       ([SE1/R9](guide/04-requirements.md#r9))
@@ -164,5 +202,7 @@ the missing thing to satisfy a rule.
       [SE1/O3](guide/07-operating.md#o3))
 - [ ] After compaction a check reads the summary from outside, or at least the loaded rule treats
       it as recalled. ([SE1/A11](guide/10-agents.md#a11))
+- [ ] The adoption review has happened, and the owner's verdict is in FINDINGS. ([SE1/W12](guide/08-work.md#w12))
+- [ ] The training setting is decided in the repository guide. ([SE1/O8](guide/07-operating.md#o8))
 - [ ] `./se --doctor` reports no failure, and `./se --post` runs at every start, resume, and
       compaction. ([SE1/T2](guide/06-testing.md#t2), [SE1/U7](guide/02-unknowing.md#u7))
