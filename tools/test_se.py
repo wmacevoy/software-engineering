@@ -10,6 +10,7 @@ import contextlib
 import http.server
 import io
 import json
+import re
 import threading
 import os
 import subprocess
@@ -455,6 +456,20 @@ class TestDoctorRed(Fixture):
             with self.subTest(out=out):
                 self.assertEqual(site(**self.moved(**{"_config.yml": "title: x\n" + out})).state, se.PASS)
         self.assertEqual(site(**self.moved(**{"_config.yml": "exclude:\n  - tools/\nkeep:\n  - dev/\n"})).state, se.WARN)
+
+    def test_a_check_that_is_none_yet_is_not_the_next_command(self):
+        # Codex, 2026-12-03: the reset command under the next heading was taken for the check.
+        fence = "\n\n## Reset\n\n```sh\ngit reset\n```\n"
+        for guide in ("**The full check:** none yet" + fence, "**The full check:**" + fence, "- **The full check:** none yet\n\n```sh\ngit reset\n```\n",
+                      "- **The full check:**\n- **Reset:**\n\n  ```sh\n  git reset\n  ```\n"):
+            with self.subTest(guide=guide):
+                self.assertIsNone(se.guide_command(guide))
+
+    def test_a_comment_excludes_nothing_from_a_site(self):
+        for text in ("exclude:\n  - tools/ # do not exclude dev/\n", "exclude: [tools] # dev/\n", "exclude:\n  # - dev/\n  - tools/\n"):
+            with self.subTest(text=text):
+                self.assertEqual(se.jekyll_excludes(text), {"tools"})
+        self.assertEqual(se.jekyll_excludes("exclude:\n  - tools/\n  # ours\n  - dev/   # not published\n"), {"tools", "dev"})
 
     def test_a_line_about_tests_is_not_a_check_command(self):
         # Issue #11: a release tag on a line that mentioned tests was taken for the check command.
@@ -938,6 +953,17 @@ class TestAdoptionReview(unittest.TestCase):
         row = self.row("- Adoption review verdict: fail, by A. Person, 2026-12-04\n- Adoption review verdict: pass, by A. Person, 2026-12-03")
         self.assertEqual(row.state, se.WARN)
 
+    def test_on_one_day_the_last_line_counts(self):
+        row = self.row("- Adoption review verdict: fail, by A. Person, 2026-12-03\n- Adoption review verdict: pass, by A. Person, 2026-12-03")
+        self.assertEqual(row.state, se.PASS, row.text)
+
+    def test_the_example_in_adopt_is_read(self):
+        adopt = (Path(se.__file__).parent / "ADOPT.md").read_text(encoding="utf-8")
+        example = re.search(r"`(Adoption review verdict: [^`]*)`", adopt).group(1)
+        row = self.row("- " + example.replace("NAME", "Ada").replace("YYYY-MM-DD", "2026-12-03"))
+        self.assertEqual(row.state, se.PASS, example)
+        self.assertEqual(self.row("- " + example).state, se.NONE)  # not filled in
+
     def test_the_doctor_says_what_it_does_not_check(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = io.StringIO()
@@ -1009,6 +1035,47 @@ class TestTrainingSetting(unittest.TestCase):
         (Path(self.tmp.name) / ".credentials.json").write_text("[]", encoding="utf8")
         self.assertEqual(se.claude_account(env)[0], "none")
         self.assertEqual(se.claude_account(dict(env, ANTHROPIC_API_KEY="x"))[0], "api-key")
+
+    # From Codex's review of v1.8, 2026-12-03: each of these read a login or a reply it could not vouch for.
+    def test_another_credential_is_unknown(self):
+        (Path(self.tmp.name) / ".credentials.json").write_text(json.dumps(
+            {"claudeAiOauth": {"accessToken": self.TOKEN, "subscriptionType": "max"}}), encoding="utf8")
+        for var in ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "ANTHROPIC_BASE_URL"):
+            with self.subTest(var=var):
+                got = se.claude_account({"CLAUDE_CONFIG_DIR": self.tmp.name, var: "1"})
+                self.assertEqual((got[0], got[2]), ("unknown", None))
+                self.assertIn(var, got[1])
+
+    def test_a_reply_that_says_both_is_unknown(self):
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b'{"grove_enabled": true, "grove_enabled": false}')
+            def log_message(self, *a):
+                pass
+        server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            answer = se.fetch_settings(self.TOKEN, url=f"http://127.0.0.1:{server.server_port}/settings")
+        finally:
+            server.shutdown()
+            server.server_close()
+        row = self.row(answer, required="off")
+        self.assertEqual(row.state, se.WARN, row.text)
+        self.assertIn("unknown", row.text)
+
+    def test_the_self_test_offline_makes_no_call(self):
+        given = []
+        real, se.post = se.post, lambda repo, hook, training=None: (given.append(training), ([], "robust"))[1]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                se.main(["--post", "--offline"])
+                se.main(["--post"])
+        finally:
+            se.post = real
+        self.assertIsNone(given[0])
+        self.assertIs(given[1], se.check_training)
 
     def test_a_redirect_is_not_followed_with_the_token(self):
         seen = []

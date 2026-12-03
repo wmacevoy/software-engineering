@@ -1,0 +1,31 @@
+# v1.8 release review · Codex · 2026-12-03
+
+I would fix the training probe before shipping it, then align the adoption instructions with the doctor. Keep D14 and D15 with the narrower claims below.
+
+1. **The training probe can report off for the wrong credential.** `se.py:688–699` chooses “plan {plan}” from the on-disk login based solely on the absence of an API key. With a dummy `CLAUDE_CODE_OAUTH_TOKEN` override and a different dummy file credential, the probe sent the file credential to its stub fetcher and reported off. It has no evidence about the override's setting. Also, `se.py:1184` passes “training=check_training” even with `--post --offline`. I intercepted the CLI call and its training callback still invoked a stub fetcher. Return unknown when the runner credential cannot be identified, including when an alternate OAuth credential is configured. Pass the offline flag through POST before reading credentials. By inspection the CLI destination is HTTPS and report strings omit the bearer. The redirect handler declined a dummy redirect in process. I observed no token disclosure.
+
+2. **An ambiguous reply can read as off.** `se.py:715,735–742` uses “json.loads” followed by “value is not True and value is not False”. I fed the actual decoder a mock HTTP 200 with two `grove_enabled` fields, true then false. It returned an off pass. The strict Boolean check correctly rejects zero and strings after decoding. Reject duplicate keys at decode time and report unknown. Keep the documented distinction between an unknown warning and verified off (GAPS.md, “Decided without a trial: the training setting”).
+
+3. **The doctor's site warning can be silenced by a comment.** `se.py:423–435` extracts words from the whole exclusion list item before deciding to “continue”. In a temporary complete working set under `dev/docs/`, `- tools/ # do not exclude dev/` produced a pass. Strip YAML comments before recognizing literal exclusion entries. `W10` says “`docs/` is what gets published”. Say it is a common publishing source and tell owners to check their actual source and exclusions, including after moving the working set.
+
+4. **An absent check can become a reset command.** `se.py:388–394` scans for a fence in the next five lines. A fixture with “**The full check:** none yet”, a Reset heading and a fenced `git reset` reported `git reset` as the check. Stop on an explicit “none yet” and accept a fence only while still in the labeled paragraph or list item.
+
+5. **The adoption verdict format and parser disagree.** `ADOPT.md:152–154` gives “Adoption review verdict: pass, by _name_, _YYYY-MM-DD_”. Substituting Ada and a date while retaining underscores returned “none recorded”. A same-day fail followed by a pass still returned fail because `se.py:667–673` sorts by “m.group(1).lower() == ‘fail’” after date. Show the exact plain-text line the parser accepts, and use the last matching line to break same-date ties. Test both by copying the example.
+
+6. **The adoption handoffs need explicit instructions.** `ADOPT.md:19–20,125–129` says “Use two sessions” and later asks for “a fresh session or … a person”. By reading the steps, the owner needs two adoption sessions plus an independent reviewer. Say so, and say who installs the copies and authorizes session two to create the working set under its freshly loaded AGENTS.md. Its “Stop and ask” rules cover a new top-level directory and proposed scope decisions. At the handoff, verify QUICKREF as well as AGENTS.md. Put the training decision in step 3 before any agent reads project code. The checklist currently supplies that decision after the procedure (`ADOPT.md:206`).
+
+7. **D14's prediction is a diagnostic.** `guide/05-design.md:485–488` says “landing in two means a border is wrong or a domain is too big”. A change to a published contract can legitimately touch both its owner and a caller. GAPS records one of five planned changes and no novice trial. Ask readers to investigate recurring cross-domain edits, distinguishing essential coordination from coupling introduced by the shape. Keep the rival and the advance prediction.
+
+8. **D15 confuses precision with brevity.** `guide/05-design.md:508,550–554` says “no testable claim can be written”. A precise but lengthy billing vocabulary still lets a reader test whether settling an invoice zeros its balance. Say a large vocabulary raises the cost of checking claims, and use the existing payment example to show the words, calls and claims together. In `D15:529`, drop “Here, ‘domain’ alone means a Claim-Boundary Domain” and spell out the term in D14 and D15 where ambiguity matters. H5’s “the client knows the domain” and R1’s use refer to the client's subject. The evidence supports trying the preference. Its effect on scaling remains open, as GAPS says.
+
+U9’s “do not quietly break it” (`guide/02-unknowing.md:250–255`) preserves AGENTS.md’s authority order and stop-and-ask rules. The planned AGENTS.md sentence leaves the decision with the human. W12’s independent code check matches the failure it addresses. I’d qualify O8’s “its provider receives” (`guide/07-operating.md:285`) to cover agents that send context to a provider.
+
+## Verification
+
+- `./se --post` → “ordinary rules apply; the hand-off checklist still does.” POST tests, including FRAGILE and TORN → `OK` (32).
+- `./se --doctor --offline` → “these rows check form; none checks that the working set is true (ADOPT.md step 9)”.
+- `sh tools/check.sh` → `49 files, 106 principles, 12 problems` (expected here).
+- `python3 -I tools/test_se.py` → `FAILED (errors=1)` (120 run, loopback bind denied). `python3 -I tools/test_check.py` → `FAILED (failures=7)` in this checkout, with the same missing-link baseline in their failure output. Isolation tests → `OK`.
+- Since, quickref and self checks → `10 chapters, 0 marker(s) differ from git`, `QUICKREF.md matches the guide's 106 Quick lines`, `se --self: AGENTS.md matches v1.7`. Offline fixture runs ended with “duplicate field: off since a date not given, read from the account” and “redirect handler declined dummy request”.
+
+I did not check a real login or network response, hosted Pages output, other operating systems, the private field projects or an end-to-end adoption interview.

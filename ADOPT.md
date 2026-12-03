@@ -16,9 +16,15 @@ mind, and tell us.
 
 ## For the owner
 
-In order. Each step is small, and the repository is better after any of them than before. **Use two sessions:** install (steps
-1 to 3), then start a fresh session, confirm with the phrase test in step 2 that the agreement is loaded, and do the rest there.
-The session that writes the requirements is the one that most needs it.
+In order. Each step is small, and the repository is better after any of them than before. Four parts, and who does each:
+
+- **You** decide the training setting before any agent reads the code ([SE1/O8](guide/07-operating.md#o8)).
+- **The first session** installs: steps 1 to 3, with your decision written in the repository guide.
+- **A second, fresh session** does steps 4 to 8, once the phrase test in step 2 shows that both AGENTS.md and QUICKREF.md are loaded.
+  Tell it that it may create `dev/docs/`, and that the scope decisions and non-goals it drafts are proposals for you to accept:
+  AGENTS.md would otherwise have it stop and ask for each. The session that writes the requirements most needs the agreement.
+- **A reviewer** who was in neither does step 9, and you give the verdict.
+
 
 1. **Vendor the guide as a quick reference, and copy AGENTS.md out of it.** A guide that is somewhere else does not get
    looked at, by a person or an agent, and nobody notices what it says; here, a grep for `SE1/D5.` lands on the definition.
@@ -75,7 +81,7 @@ The session that writes the requirements is the one that most needs it.
 3. **Write the repository guide** from [templates/CONTRIBUTING.md](templates/CONTRIBUTING.md): how
    to build, run, and reset, and the one check command with the line success prints
    ([SE1/A2](guide/10-agents.md#a2), [SE1/W10](guide/08-work.md#w10)). An agent that cannot run
-   the check cannot check its own claim. If there is no check yet, the guide says "none yet": that
+   the check cannot check its own claim. Write your *Training setting* decision here. If there is no check yet, the guide says "none yet": that
    is true, and a queue item.
 
 4. **Create `dev/docs/` and the working set** from the templates: `REQUIREMENTS_v1`, `DESIGN_v1`,
@@ -150,7 +156,7 @@ seen once is that independent readers found false requirements
 > 5. Recommend a verdict. Do not give one, and do not write the verdict line: that is the owner's.
 
 Read the result, then record your verdict in FINDINGS on one line, in this form, with your name and
-the date: `Adoption review verdict: pass, by _name_, _YYYY-MM-DD_` (or `fail`). Until it is there the
+the date: `Adoption review verdict: pass, by NAME, YYYY-MM-DD` (or `fail`; on one day the last line counts). Until it is there the
 doctor says "none recorded". The doctor sees only the line, not whether the review was any good.
 
 ## For the agent, in a repository that is only partly adopted

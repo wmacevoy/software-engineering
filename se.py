@@ -385,7 +385,11 @@ def guide_command(text):
             m = re.search(r"`([^`]+)`", line)
             if m and not m.group(1).startswith("_"):
                 return m.group(1)
+            if re.search(r"none yet", line, re.I):
+                return None
             for j in range(i + 1, min(i + 6, len(lines))):
+                if re.match(r"#|[-*] |\*\*", lines[j]):  # past the labeled paragraph or item
+                    break
                 if lines[j].strip().startswith("```"):
                     for k in range(j + 1, len(lines)):
                         if lines[k].strip().startswith("```"):
@@ -420,6 +424,8 @@ SITES = (("mkdocs.yml", "docs"), ("docs/conf.py", "docs"), ("docs/_config.yml", 
 
 
 def jekyll_excludes(text):
+    text = re.sub(r"(?m)(^|[ \t])#.*$", "", text)  # a comment excludes nothing
+    text = re.sub(r"\n[ \t]*(?=\n)", "", text)
     m = re.search(r"^exclude:[ \t]*(\[.*?\]|(?:\n[ \t]*-.*)+)", text, re.M)
     return {w.strip("/") for w in re.findall(r"[\w./-]*\w[\w./-]*", m.group(1))} if m else set()
 
@@ -664,8 +670,9 @@ def check_adoption(repo):
     """Whether the owner's verdict on the adoption review is in FINDINGS. Only that the line is there (SE1/F5)."""
     name, ids = "adoption review", "SE1/W12"
     req, _, _ = latest_requirements(repo)
-    found = sorted((m.group(3), m.group(1).lower() == "fail", m.group(2).strip())
-                   for m in ADOPTION_RE.finditer(read(req.parent / "FINDINGS.md") if req else ""))
+    found = sorted(((m.group(3), m.group(1).lower() == "fail", m.group(2).strip())
+                    for m in ADOPTION_RE.finditer(read(req.parent / "FINDINGS.md") if req else "")),
+                   key=lambda f: f[0])  # stable: on one day, the last line counts
     if not found:
         return Finding(name, ids, NONE, "none recorded", "a reviewer who did not migrate interviews the one who did (ADOPT.md step 9)")
     date, failed, who = found[-1]
@@ -687,6 +694,9 @@ def claude_account(env=None):
     env = os.environ if env is None else env
     if env.get("ANTHROPIC_API_KEY"):
         return "api-key", "ANTHROPIC_API_KEY is set", None
+    for other in ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "ANTHROPIC_BASE_URL"):
+        if env.get(other):  # then the login file may not be the account this session runs under
+            return "unknown", f"{other} is set, so the login file may not be this session's account", None
     path = Path(env.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / ".credentials.json"
     try:
         oauth = json.loads(path.read_text(encoding="utf-8"))["claudeAiOauth"]
@@ -698,6 +708,12 @@ def claude_account(env=None):
     if plan in ("free", "pro", "max"):
         return "consumer", f"plan {plan}", token
     return "unknown", "a plan this does not know", None
+
+
+def no_duplicates(pairs):
+    if len({k for k, _ in pairs}) != len(pairs):
+        raise ValueError("a key given twice")
+    return dict(pairs)
 
 
 def fetch_settings(token, timeout=3, url=SETTINGS_URL):
@@ -712,7 +728,7 @@ def fetch_settings(token, timeout=3, url=SETTINGS_URL):
         "Authorization": f"Bearer {token}", "anthropic-beta": "oauth-2025-04-20", "User-Agent": f"se/{RELEASE}"})
     try:
         with urllib.request.build_opener(Stay).open(req, timeout=timeout) as r:
-            return r.status, json.loads(r.read().decode("utf-8"))
+            return r.status, json.loads(r.read().decode("utf-8"), object_pairs_hook=no_duplicates)
     except urllib.error.HTTPError as e:
         e.close()
         return e.code, None
@@ -1153,7 +1169,7 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true", help="with --hook: merge it into .claude/settings.json")
     ap.add_argument("--self", dest="self_", action="store_true", help="in the guide's checkout: the embedded hash is current")
     ap.add_argument("--repo", default=".", help="the repository to check (default: here)")
-    ap.add_argument("--offline", action="store_true", help="do not try the network for the release check")
+    ap.add_argument("--offline", action="store_true", help="make no network call: the release check and the training setting are not read")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--version", action="store_true")
     a = ap.parse_args(argv)
@@ -1181,7 +1197,7 @@ def main(argv=None):
                 hook_input = json.loads(sys.stdin.read() or "{}")
             except ValueError:
                 hook_input = {}
-        lines, verdict = post(repo, hook_input, training=check_training)
+        lines, verdict = post(repo, hook_input, training=None if a.offline else check_training)
         if a.json:
             print(json.dumps({"verdict": verdict, "lines": lines}))
         else:
