@@ -22,6 +22,8 @@ find the guide using one of these loosely, that is a bug.
 | **Carry**               | Everything paid for as long as code exists: reading, review, upgrades, security surface, onboarding. |
 | **Chore** | A change that serves no requirement — a typo, a dependency update, a pure refactor — labeled as such. |
 | **Circuit breaker** | A wrapper that, after repeated failures to a dependency, fails fast for a while instead of waiting, then probes for recovery. |
+| **Claim** | Of a domain: a sentence in its vocabulary, about its boundary, that could be shown false: its invariant, a contract, or a law between operations ([SE1/D15](guide/05-design.md#d15)). |
+| **Claim-Boundary Domain** | What reasoning about a problem produces: a small precise vocabulary, a boundary (API or ABI), and claims in that vocabulary about that boundary. Used through those, never its inside. "Domain" for short, except in "domain expert" and the like, where it is the client's subject ([SE1/D15](guide/05-design.md#d15)). |
 | **Comes due** | Said of a K4: the moment the world stops matching the useful falsehood. |
 | **Conformance test** | A test suite any implementation of an interface must pass, run from outside without reading its source. |
 | **Container / image** | An image is a built, self-contained description of an app's environment; a container is a running copy of one. |

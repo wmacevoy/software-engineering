@@ -431,6 +431,150 @@ cannot be delegated, and capable agents make it more important rather than less
 
 > **Ask:** "Who said this, and how would I check?"
 
+### <a id="d14"></a>SE1/D14. Choose the fundamental shape from the problem, and make it predict
+
+*New in v1.8 (unreleased).*
+
+> **Quick:** Requirements are unknowing in the world; the fundamental shape is unknowing in software, and a fluent wrong one passes every check. Read it off the problem: who owns the state, whose model it is, what differs only in data, where a rule would live. Each item names its force and what it refuses; a pattern's name is a claim to test. Before building, get a rival written without seeing yours, and predict where five changes land.
+
+Requirements are unknowing in the world, and the guide spends a chapter on drawing them out. The
+fundamental shape ([SE1/D9](#d9)) is unknowing in software: the first design decision, kept with the
+requirements because it is versioned like one. An expert chooses it by recognition. Everyone else,
+an agent included, chooses it by fluency, and a shape chosen that way arrives confident, is accepted
+in conversation, and passes every check, because nothing checks it
+([SE1/A2](10-agents.md#a2)). The holder does not need to know the right shape. The holder needs a
+statement that can be caught being wrong.
+
+**Read the forces off the problem before naming anything.** Each question is one this chapter
+already asks; here its answer decides structure.
+
+| Ask of the problem | What the answer settles |
+| ------------------ | ----------------------- |
+| Does anything here change state, and who owns it? ([SE1/D1](#d1)) | Nothing changes: no lifecycle to model. A copy needs an age, not a guard. |
+| Is the model ours, or someone else's? ([SE1/D2](#d2), [SE1/D6](#d6)) | Theirs: conform, and keep their spelling at one edge. Ours: translate at the border. |
+| Do many cases differ only in data? | One table of cases and one piece of code, not a copy of the code per case. |
+| Are there rules people argue about? ([SE1/D7](#d7)) | A place for rules that touches nothing else. |
+| Does a word change meaning somewhere? ([SE1/D9](#d9)) | A border there, and a name for what crosses it. |
+| Is there more than one surface, or more than one source? ([SE1/D10](#d10)) | A contract at that edge, and only at that edge. |
+| Who must read this, and how much at once? ([SE1/D15](#d15)) | How small each part must be: no larger than one reader can hold. |
+| Is history a requirement, or will outsiders extend it? ([SE1/D11](#d11)) | A published format: a one-way door, taken on purpose. |
+
+**Most of choosing a shape is finding the domains** ([SE1/D15](#d15)): the answers above are where
+they come from. Other shapes are used inside or around domains, or instead of them when there is a
+reason, and the reason is written down.
+
+**A structure whose force is absent is accidental complexity** ([SE1/D8](#d8)), however well it is
+built.
+
+**Write each item so it can be judged from outside the logic:** from the imports, the glossary, and
+where a diff lands. It says what the system is for or who owns what, names the force that calls for
+it, and has something it refuses. "Three layers in every package" is a layout: it belongs in the
+design, and it would be true of a system with a different purpose.
+
+**A borrowed name is a claim.** A pattern's name carries a purpose, and the name is easy to use
+without it. Ask what the named thing is for, and whether that is here. An anticorruption layer
+exists to keep a foreign model out; one whose output has its input's model keeps nothing out. A
+repository with `save` in a system that never writes guards a change that cannot happen.
+
+**Get a rival before you build.** One author's shape, a person's or an agent's, is a single
+unchecked reading, and agreeing with it in conversation checks nothing. Give someone who has not
+seen it only the problem and the code as it stands, and ask for the shape that the best advocate of
+a different answer would defend. Where the two disagree is the decision, now visible to a holder who
+is not an expert.
+
+**Then make it predict.** Before building, name five likely changes and write where each lands.
+A likely change should land in one domain; landing in two means a border is wrong or a domain is too
+big. After each real change, tag every edit: *essential* (any shape would need it), *shape* (this
+structure needs it), or *incidental*. A shape edit that recurs is the shape's price, and the
+question is whether its force is still there. Where behavior can be recorded from outside and
+building is cheap, build both shapes against the same record and make the same change to each
+([SE1/H10](09-people.md#h10)): the record makes the choice undoable, which a discussion does not.
+
+*Who claims this, and what would show it wrong.* Drafted by Claude Fable 5.2 with the author,
+2026-11-11, from one field report with no trial
+([GAPS](../GAPS.md#field-report-dnd-5e-api-kotlin-2026-11-11)): one project, one owner, agents of
+one family. The reading row and the one-domain test came from
+a second field project (issue #13). The table is general practice recalled by an agent, and nothing in it was measured.
+*Wrong if:* a holder who is not an expert, following this, still accepts a shape that names a
+pattern without its purpose; or predictions written beforehand say no more about where changes land
+than the pattern's name did.
+
+> **Ask:** "Which fact about the problem calls for this, and where did we say the next change would land?"
+
+### <a id="d15"></a>SE1/D15. Prefer Claim-Boundary Domains: a vocabulary, a boundary, and claims
+
+*New in v1.8 (unreleased).*
+
+> **Quick:** Unless there is a reason not to, build from Claim-Boundary Domains; a simple thing is one small one. Each is a small precise vocabulary, a boundary (its API or ABI), and claims written in that vocabulary about that boundary. Use one through its boundary and claims, never its inside. If its concepts will not fit a few precise words, no claim about it can be tested.
+
+Nobody can reason about a large thing all at once, agents included, and there are many ways to
+manage that: layers, services, pipelines, objects, events, a framework's conventions. This guide
+prefers domains, and takes them as the default. The bet is that this is how reasoning scales: each
+part can be understood alone, and used by others without their redoing that work. A simple program fits the same frame: it
+is one domain, small enough to need no others.
+
+**Today agents hold a great deal together that no boundary does.** A session reads the insides,
+rebuilds what a claim would have said, relies on it, and forgets; the next session does it again.
+Each time it costs attention ([SE1/A12](10-agents.md#a12)), and each time it rebuilds wrongly it
+hands back a K3 that looks like working code ([SE1/A2](10-agents.md#a2)). That is a crutch, and it
+works until the parts outgrow what one context can read. The claims, written down once, are what
+lets it be put down.
+
+**Finding the domains is structuring the solution.** Domain-driven design (Evans) is reasoning about
+the problem: whose words these are, where a meaning changes, what must hold, and who owns it. A
+Claim-Boundary Domain is what that reasoning produces: the words become its vocabulary, the place a
+meaning changes becomes a boundary, and what must hold becomes its claims. They are different, as an
+activity and its product, and the same, because it is one piece of reasoning. A boundary drawn
+without the reasoning is a guess; reasoning that ends without claims is not finished. The questions
+that find them are in [SE1/D14](#d14). Here, "domain" alone means a Claim-Boundary Domain.
+
+**It is a preference, not a law.** A team may choose another strategy, or a codebase may already
+have one, and the code still gets written. Then the questions here are still worth asking inside
+that strategy: what are the words, where is the boundary, what is claimed? Write the choice down as
+part of the fundamental shape ([SE1/D9](#d9)), with its reason, so the next reader knows which bet
+was made.
+
+**A domain is what makes reasoning small.** It has three parts:
+
+- **A vocabulary:** a few concepts, each with one precise meaning ([SE1/D9](#d9)). This is the
+  shared language of Evans's *Domain-Driven Design*, given a job: every claim is written in it.
+- **A boundary:** the API or ABI. What can be called, what each call takes and gives back, and how
+  it fails ([SE1/D10](#d10)). One area where a word keeps one meaning (Evans's bounded context) may
+  hold several.
+- **Claims:** what holds, said only through the boundary, never of what is inside it. Its
+  **invariant**, true between any two calls; each operation's **contract**; and its **laws**, what
+  holds between operations ("after a payment that covers it, the balance is 0"). They are written
+  down beside the boundary and versioned with it: changing a claim changes the interface
+  ([SE1/D11](#d11)).
+
+**A simple, precise vocabulary is the first sign of a simple domain.** If the concepts cannot be
+described with a small number of precise words, no testable claim can be written. A claim that
+rests on a vague word has nothing that could make it false, and a claim that needs dozens of words
+is not simple reasoning, even when it is true. When the words will not settle, the boundary is
+probably in the wrong place.
+
+**Users reason from the boundary and the claims, and from nothing else.** If using a domain
+correctly takes reading its implementation, the domain is unfinished: a claim is missing, or the
+boundary is wrong. Fix the domain, not the user. A user who relies on what the code happens to do
+today is holding a K3 ([SE1/U3](02-unknowing.md#u3)).
+
+**The goal is reasoning that is simple, isolated, and documented.** Each domain is reasoned about
+once, from the inside, by whoever owns it. Each user reasons from its claims alone, so a change
+inside that keeps the claims breaks nobody. And the reasoning lives in the repository, not in a
+head ([SE1/U6](02-unknowing.md#u6)).
+
+**How far a claim can be trusted is a separate question.** A claim may be held by tests, which
+check the cases they name ([SE1/T10](06-testing.md#t10)); proved, which covers every case; or only
+stated, and then it is a K4 its users rest on, named as such ([SE1/U4](02-unknowing.md#u4)). The
+discipline does not change with the evidence: users reason from the claims either way.
+
+What it rests on: one field project that holds its parts by proof, a small teaching example, and
+two trials of a small model working from claims alone, all by one author with agents of one family.
+What would show it wrong: a project that scaled further by another strategy, with no domains in this
+sense, and whose next maintainer could still guess the next part from the last.
+
+> **Ask:** "What are this domain's words, and what does it claim in them? Could someone use it
+> correctly from those alone?"
 
 ---
 

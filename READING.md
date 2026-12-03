@@ -27,6 +27,8 @@ one rather than all. Grouped by the chapter they support most.
 - **Fred Brooks, "No Silver Bullet"** — essential versus accidental complexity, in about fifteen pages.
 - **David Parnas, "On the Criteria To Be Used in Decomposing Systems into Modules"** — two ways to split
   the same program, and why the one that hides decisions wins.
+- **Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software*** — finding the
+  words and borders of the problem, which is the reasoning behind Claim-Boundary Domains.
 - **John Ousterhout, *A Philosophy of Software Design*** — "deep modules" is the abstraction test stated
   as a design goal.
 - **Rich Hickey, "Simple Made Easy"** (talk) — simple is about how tangled a thing is; easy is about how

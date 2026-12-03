@@ -30,6 +30,13 @@ yours.
 
 **For copies:** re-copy `se.py`, and label your check command **The full check:** if it is not labeled.
 
+### New
+
+- [SE1/D14](guide/05-design.md#d14) Choose the fundamental shape from the problem, and make it predict. From one field report, with no
+  trial.
+- [SE1/D15](guide/05-design.md#d15) Prefer Claim-Boundary Domains: a vocabulary, a boundary, and claims. A preference, not a law.
+  Thin evidence, and no review by another family.
+
 ### Also changed
 
 - `se --post` knows shpool, which keeps a shell across a dropped connection, by `SHPOOL_SESSION_NAME`; seen under it

@@ -679,3 +679,93 @@ for a future local time, because zone rules can change before it arrives, and "U
 muddled, because UTC's offset is zero.
 
 **Open:** whether the wording changes what anyone builds. Nothing has tested it.
+
+## Field report: dnd-5e-api-kotlin, 2026-11-11
+
+A Kotlin and Spring API that serves another project's game-rules data, read-only, over REST and MCP (a private
+repository; issue #8 is the owner's report). One maintainer, adopting v1.7 on existing code. The work was done by
+Claude Opus 5.5 sessions, with two documents by Claude Fable 5.2. This entry was written by Claude Fable 5.2 from
+the issue and from the field repository's `EXPERIMENT.md`, `CHANGE_WORK.md`, `PROPOSAL_DDD_SHAPE.md`,
+`SHAPES_GUIDE.md`, and the three branches' shape statements. It read those and ran nothing.
+
+### 1. A fundamental shape was settled wrongly, with confidence, and passed every check
+
+The owner asked whether the code's layering was essential or imposed ([SE1/D8](guide/05-design.md#d8)). An agent
+proposed a branch as domain-driven design and wrote its shape. The items described packages, three layers in each,
+and a persistence adapter called an anticorruption layer, in front of a model that was upstream's own. The owner
+caught it: "it isn't about counts, but about purpose." A second model, given only the base code and asked for the
+shape that domain-driven design's best advocate would defend, found no core subdomain and a conformist relationship
+to upstream. The first branch was renamed `layered`.
+
+`./se --doctor` passed the mislabelled shape, as it should: it checks that the items exist and are cited by version.
+Nothing in the guide gave the agent or a reviewer a way to tell a shape from a layout. [SE1/D9](guide/05-design.md#d9)
+says one person holds the shape; it does not say what an item contains or how to choose one.
+[SE1/W14](guide/08-work.md#w14) places it and gives no example. The author, 2026-11-11: "Choosing shape as a
+discussion with the agent working on dnd was not a spike, it was settled wrongly and with confidence, and a human
+trying to guide them that was not an expert (or an expert with too rigid a stance) would not have helped."
+
+What did help was a rival written without sight of the first, and the changes. The shape written from purpose
+landed close to the data-driven branch that had been built as layering's opposite. The issue reports one new
+resource as 6 lines in 1 Kotlin file on the data-driven branch and 170 lines in 10 files on the layered one, with
+identical recorded output; this entry did not recount them.
+
+**Proposal, drafted:** [SE1/D14](guide/05-design.md#d14), on the branch `shape-choice`. The author, 2026-11-11:
+"requirements is unknowing in the world, shape is unknowing in software", and "there should be guidelines on
+SHAPE-* and how to choose them." The author also said where the fundamental shape sits: it is a design constraint,
+"the highest level iteration on solving a problem", kept with the requirements because its versioning is theirs, and
+moving it would take a v2. D14 says so and leaves D9 as it is.
+
+**Left out, on purpose:** the field repository's catalogue of fourteen named shapes. It is general practice recalled
+by an agent, with nothing measured. D14 keeps only the questions that choose between them.
+
+**Open:** the evidence is thin. One project, one owner, agents of one family. Only the first of five planned changes
+is recorded, on one branch; the change predicted to favor layering has not been run. In the one cold-start test, a
+smaller model finished the same fix on all three branches, in 5.2 to 8.4 minutes. Nothing has tried D14 on a holder
+who is not an expert, which is the case it is written for.
+
+**For v1.8:** the author, 2026-12-03: D14 ships with D15, with issue #13's reading row and one-domain test. The exemplars stay on
+the branch `shape-choice`, because no person has read them through.
+
+## Decided with thin evidence: Claim-Boundary Domains, 2026-12-03
+
+The author asked that the guide prefer domains, defined by clarity: a vocabulary, a boundary, and claims, so that a user
+reasons from those and never from the inside. The author, the same day, on how this stands to domain-driven design: "they
+are different, and they are the same. The Claim-Boundary Domains are the product of the domain reasoning. Finding the
+domains is structuring the solution." A row in the doctor for domains was declined, because it would check form; the
+adoption review asks instead.
+
+**Rests on:** one project that proves domains, one teaching example, and two small trials of a small model working from
+claims alone, all by one author with agents of one family (PR #18). This entry was written from that description and reran nothing.
+**Open:** whether a project that prefers domains scales further than one that does not.
+
+## Field report: Packard Power Rankings, 2026-10-30
+
+Issue #4: an agent adopted v1.3.2 on a site in production, with every step done and the doctor nearly green. Three fresh
+sessions then found 8 of its 23 reconstructed requirements false or overstated; the adopting session rechecked 5. Each had
+been marked *(inferred)* and cited prose, not code. AGENTS.md was installed midway, so the session that wrote the
+requirements did not have it loaded, and it made four commits nobody asked for.
+
+**Closed, for v1.8, the author's decision, 2026-12-03:** adoption takes two sessions; a reconstructed requirement cites code
+([SE1/W12](guide/08-work.md#w12)); a reviewer who did not migrate interviews the one who did against the guidelines, in
+place of issue #5's tool; the doctor says what it does not check, and reports whether the owner's verdict is recorded.
+**Declined:** a doctor row that a cited file exists, because it would be one more green row about form. **Open:** the
+interview is untried. What was seen to work, once, was independent readers checking claims against code. The trial in
+issue #4 has not been run. A reviewer of the same family may share the blind spot.
+
+## Decided without a trial: the training setting, 2026-12-03
+
+Issue #10: on a consumer Claude account, whether code an agent reads may train a model depends on a setting nobody
+checked. The only way a script can read it is an undocumented call. The author: "put in the bad one in 1.8 because it is
+better than missing. if the api changes report 'unknown'." [SE1/O8](guide/07-operating.md#o8) says to check it. **Open:** a
+documented way to read it; a Mac reads unknown, and Windows is untested. Unknown warns and does not fail, so a project
+that requires "off" can have it on and not know.
+
+## Field report: a decision held as a wall, 2026-11-28
+
+Issue #14: the owner of a C++ project said an experiment asked whether experts can stay in C++. An agent recorded "never
+propose Rust" and then held back an idea it thought good. The owner: "if you aren't saying something because you thought i
+told you not to, that's not how a good collaboration works." The author, 2026-12-03, on the general problem: "agents taking
+decisions too rigidly, human or not (after recording, it's often impossible to tell anyway)."
+
+**Closed, for v1.8:** [SE1/U9](guide/02-unknowing.md#u9), and a line in AGENTS.md at the release commit. **Open:** one event and
+one author; no trial has tested whether the words change what an agent says.

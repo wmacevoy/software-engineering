@@ -183,6 +183,8 @@ should use a different form, such as `REQ2/UI-1`, so they are never confused wit
 - [**SE1/D11**](guide/05-design.md#d11) Once someone depends on an interface, it is a promise
 - [**SE1/D12**](guide/05-design.md#d12) Software is capital you carry
 - [**SE1/D13**](guide/05-design.md#d13) Provenance: who said this, and can I check it later without asking them again?
+- [**SE1/D14**](guide/05-design.md#d14) Choose the fundamental shape from the problem, and make it predict
+- [**SE1/D15**](guide/05-design.md#d15) Prefer Claim-Boundary Domains: a vocabulary, a boundary, and claims
 
 **[6. Testing](guide/06-testing.md)**
 
@@ -312,7 +314,8 @@ any rule.
   with an agent other than Claude except two reviews by OpenAI Codex, the second finding 4 of 5
   planted defects ([the method](archive/reviews/REVIEW-METHOD-other-family.md)). U8 and U9
   rest on one author's observation and one project's trials, and say what would show them wrong.
-  U10, W13, W14, and A12 rest on the author's decision, with no trial of their own yet.
+  U10, W13, W14, and A12 rest on the author's decision, with no trial of their own yet. D14 rests on one
+  field report. D15 rests on one field project, a teaching example, and two small trials.
 - **What would show it wrong.** Each GAPS entry states its falsifier. The ones that matter most: a
   transition instrument with a ceiling that shows no loss across a compaction; a check that runs
   without the agent choosing to and still leaves the work unchanged; an agent of another family
