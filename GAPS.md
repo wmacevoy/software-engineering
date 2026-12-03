@@ -593,7 +593,7 @@ drafted by Claude Opus 5.5, on 2026-11-02.
 
 ## Decided without a trial: mission and shape, 2026-11-02
 
-*Corrected 2026-11-04: the shape as defined below was an agent's proposal, and the author settled it later ([FINDINGS](docs/FINDINGS.md#2026-11-04--the-shape-was-not-settled-at-v3-and-a-verdict-on-req4shape-1)).*
+*Corrected 2026-11-04: the shape as defined below was an agent's proposal, and the author settled it later ([FINDINGS](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/FINDINGS.md#2026-11-04--the-shape-was-not-settled-at-v3-and-a-verdict-on-req4shape-1)).*
 
 The author asked where the shape of [SE1/D9](guide/05-design.md#d9) is written so that it moves with
 the project. It was nowhere: D9 had one person holding it, and "foundations of any software project",

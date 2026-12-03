@@ -1,10 +1,10 @@
 # Findings
 
 What this repository learned the expensive way, about itself and its tooling. The only document
-reality writes ([SE1/W10](../guide/08-work.md#w10)). Where the *guide's principles* fell short in
-the field is [GAPS.md](../GAPS.md); this file is for the repository as a project: the checker, `se`,
+reality writes ([SE1/W10](../../guide/08-work.md#w10)). Where the *guide's principles* fell short in
+the field is [GAPS.md](../../GAPS.md); this file is for the repository as a project: the checker, `se`,
 the releases, the reviews. Blameless: say what would have found it, not who should have asked
-([SE1/H12](../guide/09-people.md#h12)).
+([SE1/H12](../../guide/09-people.md#h12)).
 
 ## 2026-10-28 — `se`'s label pattern fails on a line-wrapped label
 
@@ -53,7 +53,7 @@ the releases, the reviews. Blameless: say what would have found it, not who shou
   change of meaning, and say nothing for the ninety principles that have none.
 - **Kind:** K2, found by the author reading the site as a stranger.
 - **Findable by:** asking, of any page, "when did this last change, and would I know?"
-  ([SE1/U7](../guide/02-unknowing.md#u7): make it age visibly).
+  ([SE1/U7](../../guide/02-unknowing.md#u7): make it age visibly).
 - **Changed:** `tools/since.js` mines git for each principle's text *since* and writes it under
   the heading; the checker verifies it against git, so it cannot drift (queue #3).
 
@@ -64,7 +64,7 @@ the releases, the reviews. Blameless: say what would have found it, not who shou
   see. All held when opened at the source; all fixed in v1.3.
 - **Kind:** K3 for the drafter (the text read as finished).
 - **Findable by:** a reader who does not share the writer's assumptions
-  ([SE1/U3](../guide/02-unknowing.md#u3)). The method is recorded in
+  ([SE1/U3](../../guide/02-unknowing.md#u3)). The method is recorded in
   `archive/reviews/REVIEW-METHOD-other-family.md`.
 - **Changed:** v1.3; a Codex pass before each release.
 
@@ -156,7 +156,7 @@ the releases, the reviews. Blameless: say what would have found it, not who shou
 
 - **What happened:** the second review by another family, on a copy with five defects planted. It found
   4 of 5, and missed the weakened phrase test in `ADOPT.md`, a file it did not read
-  ([the method](../archive/reviews/REVIEW-METHOD-other-family.md)). With the plants filtered, it reproduced
+  ([the method](../../archive/reviews/REVIEW-METHOD-other-family.md)). With the plants filtered, it reproduced
   a real failure: `REQ1/MISSION-1 verdict rejected 2020-01-01` passed the trace row for a requirement that
   began in v3. It also showed the README index check letting a contradictory entry through, and a test named
   "no runtime but Python" that refused only Node. Its report also noted the doctor's citations row red on
@@ -279,7 +279,7 @@ sent, and recorded here by an agent (SE1/U10).
 
 - REQ4/SHAPE-1 verdict: pass, by Warren MacEvoy, 2026-11-04
 
-**Changed:** REQUIREMENTS_v4. `GLOSSARY.md`, [SE1/D9](../guide/05-design.md#d9), and the requirements template
+**Changed:** REQUIREMENTS_v4. `GLOSSARY.md`, [SE1/D9](../../guide/05-design.md#d9), and the requirements template
 still say "the few rules", and wait for the next minor release.
 
 ## 2026-11-04 — A review of the shape and W14 found two definitions and a title the guide refutes
@@ -320,7 +320,7 @@ passes, with only that note to show it; nothing fails for it.
 
 ## 2026-11-04 — Finish, in the fundamental shape
 
-- **What happened:** reviewing the data-mining guide's fundamental shape, a subagent returned a long list of small objections, and the author answered that agents should work toward completion, not extension. **Changed:** [SE1/A12](../guide/10-agents.md#a12) and REQUIREMENTS_v7, sent 2026-11-04.
+- **What happened:** reviewing the data-mining guide's fundamental shape, a subagent returned a long list of small objections, and the author answered that agents should work toward completion, not extension. **Changed:** [SE1/A12](../../guide/10-agents.md#a12) and REQUIREMENTS_v7, sent 2026-11-04.
 - REQ7/SHAPE-2 verdict: pass, by Warren MacEvoy, 2026-11-04
 
 ## 2026-11-04 — Guidelines, not law

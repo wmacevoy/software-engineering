@@ -5,13 +5,13 @@ the client; a change in meaning is a new version (`REQUIREMENTS_v6.md`); a spell
 v5 says the mission and the shape are requirements, the heaviest to move (the author), sent 2026-11-04.
 SHAPE-1 no longer says it is not one. No mechanism changes, so the design stays [DESIGN_v2](DESIGN_v2.md). Everything
 else is carried over from [REQUIREMENTS_v4](REQUIREMENTS_v4.md) unchanged and keeps the version it was introduced in. Written
-2026-10-28 by joining late ([SE1/W12](../guide/08-work.md#w12)): every requirement below is read
+2026-10-28 by joining late ([SE1/W12](../../guide/08-work.md#w12)): every requirement below is read
 off what the checker, `se`, CI, and the release procedure already enforce, and is marked
-*(inferred)* until the client confirms it. See [SE1/R1–R11](../guide/04-requirements.md).
+*(inferred)* until the client confirms it. See [SE1/R1–R11](../../guide/04-requirements.md).
 
 Client: Warren MacEvoy, the author, who is also the maintainer. The proxy for the users
-([SE1/H5](../guide/09-people.md#h5)): adopters, through the doctor's rows and the field reports in
-[GAPS.md](../GAPS.md), and the fall 2026 course. Date sent: 2026-11-04 · *Tell us what is wrong
+([SE1/H5](../../guide/09-people.md#h5)): adopters, through the doctor's rows and the field reports in
+[GAPS.md](../../GAPS.md), and the fall 2026 course. Date sent: 2026-11-04 · *Tell us what is wrong
 with it.*
 
 ## Glossary
@@ -33,7 +33,7 @@ with it.*
 
 - **MISSION-1** *(since v3)* *(judged)* SE1 is the foundation any software project can start from.
   Judge: the author, on the guide and its field reports, at each minor release. Veto: a field report
-  in [GAPS](../GAPS.md) of a kind of project SE1 could not start, unanswered at that release.
+  in [GAPS](../../GAPS.md) of a kind of project SE1 could not start, unanswered at that release.
   *"Any" cannot be proven, only not yet refuted.*
 
 ## Shape
@@ -56,7 +56,7 @@ Held by: Warren MacEvoy.
 The guide is cited by ID, copied into other repositories, and read by agents that trust fluent
 text. A principle that moved, a copy that is behind, a claim with no source, or a check that
 passes without checking is a K3 factory in a guide about K3 factories
-([SE1/U7](../guide/02-unknowing.md#u7)). On 2026-10-28 the doctor passed a row on a line in README,
+([SE1/U7](../../guide/02-unknowing.md#u7)). On 2026-10-28 the doctor passed a row on a line in README,
 a commit described five changes while holding one, and a hash moved on one platform; each was
 found by something outside the author's head. The requirements below are what that outside is.
 
@@ -156,7 +156,7 @@ the repository as it stands unless the client confirms it.
 | The release tags | the checker says `git fetch --tags` and fails | a tag pushed after the commit: `since --write` on the next commit | a tag on the wrong commit: `se --self` fails | — |
 | A copy's label | fail: "carries no release label" | behind: "vX is out" | edited: "text differs from the release's" | a label claiming a release whose text it is not: the hash says so |
 | The network, for the release check | report it, and the age of the last check | timeout 5 s, then as absent | — | a wrong tag list: the hash of the released AGENTS.md still decides |
-| A review's claim | — | — | opened at the source before acting | the same: the source wins ([SE1/A11](../guide/10-agents.md#a11)) |
+| A review's claim | — | — | opened at the source before acting | the same: the source wins ([SE1/A11](../../guide/10-agents.md#a11)) |
 | A source behind a claim | "not opened" in the archive | — | the checksum differs on re-fetch: the extraction is what was true on the date | — |
 | The site | a failed Pages build, visible in the repository's actions | — | a page that renders raw: an accepted known issue for CONTRIBUTING | — |
 
@@ -166,12 +166,12 @@ the repository as it stands unless the client confirms it.
   in two years perhaps 120 principles and a second major version *(invented)*.
 - **Speed:** the full check under one minute locally and under three in CI *(invented)*.
 - **Recovery:** git; nothing else holds state. A bad release is followed by a patch, never
-  retagged ([SE1/O11](../guide/07-operating.md#o11)).
+  retagged ([SE1/O11](../../guide/07-operating.md#o11)).
 - **Availability:** the site is GitHub Pages; an outage costs nothing but reading, and the
   Markdown is the source.
 - **Resources:** none finite.
 - **Interruption:** a cut session leaves a branch and a trace; commits are atomic; the markers are
-  recomputed, never hand-kept ([SE1/U7](../guide/02-unknowing.md#u7), torn work).
+  recomputed, never hand-kept ([SE1/U7](../../guide/02-unknowing.md#u7), torn work).
 
 ## Security, law, and ethics
 
@@ -195,7 +195,7 @@ testing was Claude-only and asks others to push back.
 ## Scope decisions
 
 - The guide, not the course, is the authority for the principles — the author
-  ([README](../README.md#where-this-came-from)).
+  ([README](../../README.md#where-this-came-from)).
 - IDs never move within SE1; a major version may renumber with a map — the author (README).
 - A patch release changes no principle, AGENTS.md, or template — the author, 2026-10-28 ("I think
   v1.2.1; it's a small change").

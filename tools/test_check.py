@@ -91,7 +91,7 @@ class Planted(Repo):
         self.green("tools/since.py", "--check")
 
     def test_an_editors_lock_file_is_not_a_document(self):
-        lock = os.path.join(self.repo, "docs", ".#REQUIREMENTS_v8.md")
+        lock = os.path.join(self.repo, "dev", "docs", ".#REQUIREMENTS_v8.md")
         try:
             os.symlink("user@host.1234:1", lock)  # how Emacs marks an open buffer: a link to nothing
         except OSError:

@@ -1,16 +1,17 @@
-# Requirements — v2
+# Requirements — v7
 
 What must be observably true of this repository, and what is not being built. Changes only with
-the client; a change is a new version (`REQUIREMENTS_v3.md`), never an edit to this one.
-v2 changes REL-4 and adds CHK-4, the author's decision of 2026-11-02; everything else is carried over
-from [REQUIREMENTS_v1](REQUIREMENTS_v1.md) unchanged and is still cited as `REQ1/`. Written
-2026-10-28 by joining late ([SE1/W12](../guide/08-work.md#w12)): every requirement below is read
+the client; a change in meaning is a new version (`REQUIREMENTS_v8.md`); a spelling or lint fix is not.
+v7 adds SHAPE-2, iterate to completion, and the assumption beneath it (the author, 2026-11-04). No mechanism
+changes, so the design stays [DESIGN_v2](DESIGN_v2.md). Everything else is carried over from
+[REQUIREMENTS_v6](REQUIREMENTS_v6.md) unchanged and keeps the version it was introduced in. Written
+2026-10-28 by joining late ([SE1/W12](../../guide/08-work.md#w12)): every requirement below is read
 off what the checker, `se`, CI, and the release procedure already enforce, and is marked
-*(inferred)* until the client confirms it. See [SE1/R1–R11](../guide/04-requirements.md).
+*(inferred)* until the client confirms it. See [SE1/R1–R11](../../guide/04-requirements.md).
 
 Client: Warren MacEvoy, the author, who is also the maintainer. The proxy for the users
-([SE1/H5](../guide/09-people.md#h5)): adopters, through the doctor's rows and the field reports in
-[GAPS.md](../GAPS.md), and the fall 2026 course. Date sent: 2026-10-28 · *Tell us what is wrong
+([SE1/H5](../../guide/09-people.md#h5)): adopters, through the doctor's rows and the field reports in
+[GAPS.md](../../GAPS.md), and the fall 2026 course. Date sent: 2026-11-04 · *Tell us what is wrong
 with it.*
 
 ## Glossary
@@ -25,13 +26,40 @@ with it.*
 | Review | A proposal about the guide, kept in `archive/reviews/`; never an edit to it. |
 | The check | `sh tools/check.sh`: the checker, the since check, `se --self`, the tests. |
 | Working set | This directory: these requirements, the design, the queue, the findings. |
+| Mission | The intentions this project is aimed at, stated broadly. Only the client can change it. |
+| Fundamental shape | The aesthetic that decides what belongs here, held by one named person. It changes only by a new version, and it weighs a lot: moving it can move everything above it. With the mission, the heaviest of the requirements to move. "Shape" alone is plain English and never means this. |
+
+## Mission
+
+- **MISSION-1** *(since v3)* *(judged)* SE1 is the foundation any software project can start from.
+  Judge: the author, on the guide and its field reports, at each minor release. Veto: a field report
+  in [GAPS](../../GAPS.md) of a kind of project SE1 could not start, unanswered at that release.
+  *"Any" cannot be proven, only not yet refuted.*
+
+## Fundamental shape
+
+Held by: Warren MacEvoy.
+
+- **SHAPE-1** *(since v5)* *(judged)* Guidelines for humans and agents: each one idea with an ID and a reason, in
+  text both can read, carrying that ID into configurations, directives, and machine tests where they are practical
+  and effective. An aesthetic: no part fails for lacking one of these. Judge: the holder, at each minor release.
+- **SHAPE-2** *(since v7)* *(judged)* Iterate to completion: this guide works toward being finished, not extended. That it
+  can be finished is a K4, held lightly: a useful reference point, since nothing is ever complete. Finishing here leaves
+  attention for elsewhere, for agents and humans alike. Judge: the holder, at each minor release.
+- **Says no to:**
+  - A chapter on learning: W13 and a line in W11 carry its practical part (the author, 2026-11-02).
+  - A framework for other guides: `se` serves SE1's documents (Non-goals).
+  - A second copy of the course essays: one set of principles, cited by ID (Non-goals).
+  - A runtime beyond Python and git for contributors (REQ2/CHK-4).
+- **Exceptions:**
+  - U8 stays where it is, because moving an ID is SE2 (the author, 2026-10-28).
 
 ## The pain
 
 The guide is cited by ID, copied into other repositories, and read by agents that trust fluent
 text. A principle that moved, a copy that is behind, a claim with no source, or a check that
 passes without checking is a K3 factory in a guide about K3 factories
-([SE1/U7](../guide/02-unknowing.md#u7)). On 2026-10-28 the doctor passed a row on a line in README,
+([SE1/U7](../../guide/02-unknowing.md#u7)). On 2026-10-28 the doctor passed a row on a line in README,
 a commit described five changes while holding one, and a hash moved on one platform; each was
 found by something outside the author's head. The requirements below are what that outside is.
 
@@ -85,7 +113,7 @@ the repository as it stands unless the client confirms it.
   source, and the passage relied on. An entry for a source not opened says so.
 - **SRC-2** *(since v1)* *(inferred)* A review is kept in `archive/reviews/` and edits nothing;
   what survives it enters the principles, GAPS, and the CHANGELOG by its own commits.
-- **SRC-3** *(since v1)* *(inferred)* A principle's meaning changes only on evidence recorded in
+- **SRC-3** *(since v1)* A principle's meaning changes only on evidence recorded in
   GAPS, a field report or a trial, or on the author's stated decision; the CHANGELOG entry names it.
 
 **Checks**
@@ -131,7 +159,7 @@ the repository as it stands unless the client confirms it.
 | The release tags | the checker says `git fetch --tags` and fails | a tag pushed after the commit: `since --write` on the next commit | a tag on the wrong commit: `se --self` fails | — |
 | A copy's label | fail: "carries no release label" | behind: "vX is out" | edited: "text differs from the release's" | a label claiming a release whose text it is not: the hash says so |
 | The network, for the release check | report it, and the age of the last check | timeout 5 s, then as absent | — | a wrong tag list: the hash of the released AGENTS.md still decides |
-| A review's claim | — | — | opened at the source before acting | the same: the source wins ([SE1/A11](../guide/10-agents.md#a11)) |
+| A review's claim | — | — | opened at the source before acting | the same: the source wins ([SE1/A11](../../guide/10-agents.md#a11)) |
 | A source behind a claim | "not opened" in the archive | — | the checksum differs on re-fetch: the extraction is what was true on the date | — |
 | The site | a failed Pages build, visible in the repository's actions | — | a page that renders raw: an accepted known issue for CONTRIBUTING | — |
 
@@ -141,12 +169,12 @@ the repository as it stands unless the client confirms it.
   in two years perhaps 120 principles and a second major version *(invented)*.
 - **Speed:** the full check under one minute locally and under three in CI *(invented)*.
 - **Recovery:** git; nothing else holds state. A bad release is followed by a patch, never
-  retagged ([SE1/O11](../guide/07-operating.md#o11)).
+  retagged ([SE1/O11](../../guide/07-operating.md#o11)).
 - **Availability:** the site is GitHub Pages; an outage costs nothing but reading, and the
   Markdown is the source.
 - **Resources:** none finite.
 - **Interruption:** a cut session leaves a branch and a trace; commits are atomic; the markers are
-  recomputed, never hand-kept ([SE1/U7](../guide/02-unknowing.md#u7), torn work).
+  recomputed, never hand-kept ([SE1/U7](../../guide/02-unknowing.md#u7), torn work).
 
 ## Security, law, and ethics
 
@@ -157,20 +185,22 @@ testing was Claude-only and asks others to push back.
 ## Assumptions (K4s), read back to the client
 
 - "We're assuming the Markdown is the source and the site is only a rendering, so a rendering
-  defect is never fixed in the source. True?" — *(not yet answered)*
+  defect is never fixed in the source. True?" — yes: the author, 2026-11-02.
 - "We're assuming adopters copy AGENTS.md unchanged and put local rules in their own guide. True?"
-  — *(not yet answered)*
+  — yes: the author, 2026-11-02.
 - "We're assuming a patch release never changes a copy, so copies keep the minor's label. True?" —
-  *(not yet answered)*
-- "We're assuming reviews are proposals and never edit the live guide. True?" — *(not yet
-  answered)*
+  yes: the author, 2026-11-02.
+- "We're assuming reviews are proposals and never edit the live guide. True?" —
+  yes: the author, 2026-11-02.
 - "We're assuming a principle changes meaning only on recorded evidence or your stated decision.
-  True?" — *(not yet answered)*
+  True?" — yes: the author took that wording for `CONTRIBUTING.md`, 2026-11-02.
+- "We're assuming this guide can be finished, knowing nothing ever is (SHAPE-2). It comes due when a field report needs
+  something the guide cannot say, and MISSION-1's veto then wins. True?" — yes: the author, 2026-11-04.
 
 ## Scope decisions
 
 - The guide, not the course, is the authority for the principles — the author
-  ([README](../README.md#where-this-came-from)).
+  ([README](../../README.md#where-this-came-from)).
 - IDs never move within SE1; a major version may renumber with a map — the author (README).
 - A patch release changes no principle, AGENTS.md, or template — the author, 2026-10-28 ("I think
   v1.2.1; it's a small change").
@@ -181,14 +211,15 @@ testing was Claude-only and asks others to push back.
 ## Non-goals
 
 - Not a second copy of the course essays, and not a textbook: one set of principles, cited by ID.
-- Not a linter for adopters' code: the doctor checks the adoption, not the software.
+- Not a linter for adopters' code: the doctor checks the adoption, not the software, and the
+  [fundamental shape](#fundamental-shape)'s machine tests stop there.
 - Not a build: no step between the Markdown and the site but Pages' own.
 - Not a framework for other guides: DM1 adapts the shape by hand; `se` serves SE1's documents
   (queue #1, #5).
 
 ## Not yet answered
 
-- Which runner besides Claude Code the doctor should know — nobody has tried one but Codex, once.
+- Which runner besides Claude Code the doctor should know — nobody has tried one but Codex, in two reviews.
 - Whether `se` belongs in this repository or beside it, once a second guide uses it.
 
 ## Deferred

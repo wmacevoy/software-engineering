@@ -83,7 +83,7 @@ repository, make it load at every start, and start the working set from the temp
 | [GAPS.md](GAPS.md)                 | where the guide fell short in the field, and how each gap was closed |
 | [archive/](archive/README.md)      | the sources behind the claims: URL, date, checksum, and the passage relied on |
 | [QUICKREF.md](QUICKREF.md)         | one line per principle, extracted from the guide, loaded by every working agent |
-| `docs/`                            | this repository's own working set: [REQUIREMENTS_v8](docs/REQUIREMENTS_v8.md), [DESIGN_v2](docs/DESIGN_v2.md), the [QUEUE](docs/QUEUE.md), and [FINDINGS](docs/FINDINGS.md) |
+| `dev/docs/`                        | this repository's own working set: [REQUIREMENTS_v8](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/REQUIREMENTS_v8.md), [DESIGN_v2](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/DESIGN_v2.md), the [QUEUE](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/QUEUE.md), and [FINDINGS](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/FINDINGS.md) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | this repository's guide: how to run, check, and reset it, the release procedure, and where things are |
 
 ## The running example
@@ -307,7 +307,7 @@ any rule.
   check; CI on three platforms and two Pythons. A test never seen red proves nothing
   ([SE1/T3](guide/06-testing.md#t3)), so these were.
 - **What has not.** One hook has been seen to fire on real compactions, an idle one and a manual
-  `/compact`, on 2026-11-02 in this repository ([FINDINGS](docs/FINDINGS.md)); every other hook is
+  `/compact`, on 2026-11-02 in this repository ([FINDINGS](https://github.com/wmacevoy/software-engineering/blob/main/dev/docs/FINDINGS.md)); every other hook is
   still "configured, not seen to fire", as the doctor says. Nothing has been tried
   with an agent other than Claude except two reviews by OpenAI Codex, the second finding 4 of 5
   planted defects ([the method](archive/reviews/REVIEW-METHOD-other-family.md)). U8 and U9

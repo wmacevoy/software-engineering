@@ -71,8 +71,8 @@ guide that [SE1/W10](guide/08-work.md#w10) asks for; the guide itself is in `gui
 - **The guide:** `guide/` (ten chapters), `README.md` (the argument and the principle index),
   `GLOSSARY.md`, `CHECKLISTS.md`, `READING.md`, `GAPS.md` (where the principles fell short in the
   field), `CHANGELOG.md` (what each release changed, by ID).
-- **This repository's working set:** `docs/REQUIREMENTS_v8.md`, `docs/DESIGN_v2.md`,
-  `docs/QUEUE.md`, `docs/FINDINGS.md`. The requirements were read off the repository on 2026-10-28
+- **This repository's working set:** `dev/docs/REQUIREMENTS_v8.md`,
+  `dev/docs/DESIGN_v2.md`, `dev/docs/QUEUE.md`, `dev/docs/FINDINGS.md`. `dev/` is left out of the site. The requirements were read off the repository on 2026-10-28
   and are marked *(inferred)* until the author confirms them ([SE1/W12](guide/08-work.md#w12)).
 - **For adopters:** `AGENTS.md`, `ADOPT.md`, `templates/`, and `se`, `se.py`, `se.ps1`, all copied
   at a release.
@@ -80,5 +80,5 @@ guide that [SE1/W10](guide/08-work.md#w10) asks for; the guide itself is in `gui
 - **Tools:** `tools/check.py`, `tools/since.py`, `tools/bodies.py` (shared by both),
   `tools/test_se.py`, `tools/test_check.py`, `tools/probe_isolation.py` (for a review by another
   family, not part of the check), `tools/test_probe_isolation.py`.
-- **Agents:** there is no `CLAUDE.md` here, so Claude Code reads `AGENTS.md` by itself; other
-  runners load it as they do. Read it, then this file, before acting.
+- **Agents:** `CLAUDE.md` imports `AGENTS.md` and `QUICKREF.md`, so Claude Code has both at every start; other
+  runners load them as they do. Read it, then this file, before acting.
