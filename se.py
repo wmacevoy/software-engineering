@@ -371,10 +371,10 @@ def check_hooks(repo):
     return Finding("handoff hook", "SE1/A11", PASS, f"[Claude Code configuration] {names}: configured, not seen to fire", "make it fire once on purpose (SE1/T3)")
 
 
-def guide_command(text, fallback=True):
+def guide_command(text):
     """The check command a repository guide names: the template's "**The full check:**" line, its inline
-    code or the first line of the fenced block after it; failing that, with fallback, the first line that
-    names a check or test with code on it."""
+    code or the first line of the fenced block after it. Nothing else counts: guessing from a line that
+    mentions tests took a workflow path, and later a release tag, for the command (issue #11)."""
     lines = text.splitlines()
     for i, line in enumerate(lines):
         if re.search(r"\*\*The full check:?\*\*", line):
@@ -389,13 +389,6 @@ def guide_command(text, fallback=True):
                         if lines[k].strip():
                             return lines[k].strip()
                     break
-    if not fallback:
-        return None
-    for line in lines:
-        if re.search(r"\b(check|test)s?\b", line, re.I) and "`" in line and not line.lstrip().startswith("#"):
-            m = re.search(r"`([^`]+)`", line)
-            if m and not m.group(1).startswith("_"):
-                return m.group(1)
     return None
 
 
@@ -404,16 +397,14 @@ def check_guide(repo):
         text = read(Path(repo) / name)
         if not text:
             continue
-        # A README is prose: on one course repository the fallback took a workflow path from a line that
-        # mentioned tests for the check command. Only a labeled line counts there.
-        cmd = guide_command(text, fallback=(name != "README.md"))
+        cmd = guide_command(text)
         if cmd:
             return Finding("repository guide", "SE1/A2, SE1/W10", PASS, f"{name} names the check: `{cmd}`", ""), cmd
         if re.search(r"none yet", text, re.I):
             return Finding("repository guide", "SE1/A2, SE1/W10", NONE, f"{name} says the check is none yet", "a queue item"), None
         if name != "README.md":
             return Finding("repository guide", "SE1/A2, SE1/W10", NONE, f"{name} names no check command",
-                           "say how to build, run, test, and reset (templates/CONTRIBUTING.md)"), None
+                           "label it \"**The full check:** `command`\", and say how to build, run, and reset (templates/CONTRIBUTING.md)"), None
     return Finding("repository guide", "SE1/A2, SE1/W10", NONE, "no CONTRIBUTING.md or CLAUDE.md",
                    "write one from the guide's template (ADOPT.md step 3)"), None
 

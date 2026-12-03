@@ -421,6 +421,13 @@ class TestDoctorRed(Fixture):
         self.assertEqual(finding(f, "CI").state, se.FAIL)
         self.assertIn("node x.js", finding(f, "CI").text)
 
+    def test_a_line_about_tests_is_not_a_check_command(self):
+        # Issue #11: a release tag on a line that mentioned tests was taken for the check command.
+        guide = "# Contributing\n\nThe tests are measured against `mosh-1.4.0-pf.7`.\n"
+        row = finding(self.doctor(self.changed(**{"CONTRIBUTING.md": guide})), "repository guide")
+        self.assertEqual(row.state, se.NONE, row.text)
+        self.assertIn("The full check:", row.fix)
+
     def test_no_repository_guide(self):
         f = self.doctor(self.changed(**{"CONTRIBUTING.md": None, "CLAUDE.md": "@AGENTS.md\n"}))
         self.assertEqual(finding(f, "repository guide").state, se.NONE)
