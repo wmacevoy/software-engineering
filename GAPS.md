@@ -769,3 +769,13 @@ decisions too rigidly, human or not (after recording, it's often impossible to t
 
 **Closed, for v1.8:** [SE1/U9](guide/02-unknowing.md#u9), and a line in AGENTS.md at the release commit. **Open:** one event and
 one author; no trial has tested whether the words change what an agent says.
+
+## Decided without a trial: toy problems, 2026-12-04
+
+The author: "for any large problem there should be a toy problem to experiment on. I think this belongs in dev/toy, one
+per domain, as a development pattern." [SE1/F6](guide/03-feedback.md#f6) says *at most* one per *hard* domain, since a
+simple domain is its own toy and every toy is carried; the author is asked to confirm that reading in PR review.
+
+**Rests on:** one tool that proves C++ classes and the public toy kept beside it, by one author with agents of one family.
+**Open:** whether a team keeps a toy honest, pinned and marked, past the first month; and whether a toy found useful was
+one the rules would have allowed.
