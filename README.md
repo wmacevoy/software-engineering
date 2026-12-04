@@ -153,6 +153,7 @@ should use a different form, such as `REQ2/UI-1`, so they are never confused wit
 - [**SE1/F3**](guide/03-feedback.md#f3) Push each class of error down to the cheapest loop that can catch it
 - [**SE1/F4**](guide/03-feedback.md#f4) Nothing has mass, so build the signals
 - [**SE1/F5**](guide/03-feedback.md#f5) When a measure becomes a target, it stops measuring
+- [**SE1/F6**](guide/03-feedback.md#f6) Give a hard problem a toy to experiment on
 
 **[4. Requirements](guide/04-requirements.md)**
 

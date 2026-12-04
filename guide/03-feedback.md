@@ -114,6 +114,47 @@ they are following it.
 
 > **Ask:** "If this were graded, what is the cheapest way to fake it?"
 
+### <a id="f6"></a>SE1/F6. Give a hard problem a toy to experiment on
+
+*Since v1.9 (unreleased).*
+
+> **Quick:** Where checking a change to a domain takes longer than making it, keep a toy beside it: small, like the real problem in the way that matters, pinned to the real tools, saying what it leaves out. Try whole ideas there in minutes; believe them only once they have run on the real thing.
+
+Sometimes the cheapest loop for a whole idea ([SE1/F3](#f3)) is not inside the real system at all.
+When one run of a domain takes an hour, needs real machines or real data, or cannot be shown
+outside the team, people stop trying ideas on it. That is what makes a domain **hard**: checking a
+change to it takes longer than making the change. A toy is a small problem kept beside the hard one.
+It is like the hard one in the way that matters, and a whole idea (a new tool, a new shape, a new
+kind of check) runs on it end to end in minutes.
+
+A toy is not a spike ([SE1/U2](02-unknowing.md#u2)), which answers one question and is thrown away.
+A toy is kept, and many questions are asked of it. Nor is it a mock ([SE1/T6](06-testing.md#t6)),
+which stands in for a dependency inside a test: a toy stands in for the problem. Like a mock,
+though, it is a falsehood about the real thing, chosen on purpose ([SE1/U4](02-unknowing.md#u4)),
+and wrong in places from the day it is made. Five rules keep it honest:
+
+- **It says what it is for and what it leaves out:** the domain it serves, what is too costly to
+  try there, and what the toy lacks. "It worked in the toy" says nothing about what the toy leaves
+  out.
+- **Tools go one way, ideas the other.** The toy uses the real project's tools, pinned to a version,
+  so that any difference between the two shows. Ideas go from the toy to the real project and are
+  tried again there. The toy's code is written again there, never copied as it is.
+- **What a toy shows is a finding, and is marked as one:** in FINDINGS as seen in the toy, until it
+  has run on the real thing.
+- **It lives in `dev/toy/<domain>/`**, beside the working set ([SE1/W10](08-work.md#w10)). A toy
+  with readers of its own, such as a course, gets a repository of its own, which `dev/toy/` names.
+- **At most one per hard domain.** A domain where a change is checked as fast as it is made is its
+  own toy, and so is a simple one ([SE1/D15](05-design.md#d15)).
+  A toy is carried like any other code ([SE1/D12](05-design.md#d12)), so delete it when the domain stops being hard.
+
+From the field: a tool that proves C++ classes keeps a public toy beside the larger system it
+proves, a coffee machine of four small domains. Collections, sealed proofs, and a list of hints for
+a small model were each tried on the toy in minutes before the slower real check. The cost was
+drift: for a day the toy's lessons and its copy of the tool used different names, and the pin is
+what showed it.
+
+> **Ask:** "Where can I try this whole idea in five minutes, and what does that place leave out?"
+
 
 ---
 
