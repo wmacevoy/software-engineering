@@ -30,7 +30,7 @@ One line per principle of SE1, a guide of 107 software-engineering guidelines fo
 - **SE1/F3** Loops by cost: type checker, running it, unit, integration, review, client demo, production. When something slips through, ask which cheapest loop could have caught it and put a check there. "Wrong product" is caught only by a person at a demo.
 - **SE1/F4** Nothing sags or cracks: a bad design holds itself up at full speed with the tests passing. Every signal a physical structure gives for free must be built on purpose. If this were wrong, what would tell us, and when?
 - **SE1/F5** Aim at coverage and get tests with no assertions; at velocity and estimates inflate; at "every requirement has a test" and get tests that assert nothing. Keep the reason attached to the rule wherever it appears; ask how you would cheaply fake it.
-- **SE1/F6** Where the real loop is slow, risky, or cannot be shown, keep a toy beside it: small, like the real problem in the way that matters, pinned to the real tools, saying what it leaves out. Try whole ideas there in minutes; believe them only once they have run on the real thing.
+- **SE1/F6** Where checking a change to a domain takes longer than making it, keep a toy beside it: small, like the real problem in the way that matters, pinned to the real tools, saying what it leaves out. Try whole ideas there in minutes; believe them only once they have run on the real thing.
 
 ## 4. Requirements
 

@@ -774,7 +774,9 @@ one author; no trial has tested whether the words change what an agent says.
 
 The author: "for any large problem there should be a toy problem to experiment on. I think this belongs in dev/toy, one
 per domain, as a development pattern." [SE1/F6](guide/03-feedback.md#f6) says *at most* one per *hard* domain, since a
-simple domain is its own toy and every toy is carried; the author is asked to confirm that reading in PR review.
+simple domain is its own toy and every toy is carried. Asked what makes a domain hard, the author, the same day: "if
+iterating on a domain takes more time to test than change". So F6 measures it: checking a change takes longer than
+making it.
 
 **Rests on:** one tool that proves C++ classes and the public toy kept beside it, by one author with agents of one family.
 **Open:** whether a team keeps a toy honest, pinned and marked, past the first month; and whether a toy found useful was

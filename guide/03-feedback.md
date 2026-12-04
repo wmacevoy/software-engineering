@@ -118,11 +118,12 @@ they are following it.
 
 *Since v1.9 (unreleased).*
 
-> **Quick:** Where the real loop is slow, risky, or cannot be shown, keep a toy beside it: small, like the real problem in the way that matters, pinned to the real tools, saying what it leaves out. Try whole ideas there in minutes; believe them only once they have run on the real thing.
+> **Quick:** Where checking a change to a domain takes longer than making it, keep a toy beside it: small, like the real problem in the way that matters, pinned to the real tools, saying what it leaves out. Try whole ideas there in minutes; believe them only once they have run on the real thing.
 
 Sometimes the cheapest loop for a whole idea ([SE1/F3](#f3)) is not inside the real system at all.
 When one run of a domain takes an hour, needs real machines or real data, or cannot be shown
-outside the team, people stop trying ideas on it. A toy is a small problem kept beside the hard one.
+outside the team, people stop trying ideas on it. That is what makes a domain **hard**: checking a
+change to it takes longer than making the change. A toy is a small problem kept beside the hard one.
 It is like the hard one in the way that matters, and a whole idea (a new tool, a new shape, a new
 kind of check) runs on it end to end in minutes.
 
@@ -142,9 +143,9 @@ and wrong in places from the day it is made. Five rules keep it honest:
   has run on the real thing.
 - **It lives in `dev/toy/<domain>/`**, beside the working set ([SE1/W10](08-work.md#w10)). A toy
   with readers of its own, such as a course, gets a repository of its own, which `dev/toy/` names.
-- **At most one per hard domain.** A simple domain is its own toy ([SE1/D15](05-design.md#d15)).
-  A toy is carried like any other code ([SE1/D12](05-design.md#d12)), so delete it when the real
-  loop becomes cheap.
+- **At most one per hard domain.** A domain where a change is checked as fast as it is made is its
+  own toy, and so is a simple one ([SE1/D15](05-design.md#d15)).
+  A toy is carried like any other code ([SE1/D12](05-design.md#d12)), so delete it when the domain stops being hard.
 
 From the field: a tool that proves C++ classes keeps a public toy beside the larger system it
 proves, a coffee machine of four small domains. Collections, sealed proofs, and a list of hints for

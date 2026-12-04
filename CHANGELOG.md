@@ -28,7 +28,7 @@ yours.
 
 ### New
 
-- [SE1/F6](guide/03-feedback.md#f6) Give a hard problem a toy to experiment on: small, kept, pinned to the real tools, saying what it
+- [SE1/F6](guide/03-feedback.md#f6) Give a hard problem a toy to experiment on, where hard means checking a change takes longer than making it: small, kept, pinned to the real tools, saying what it
   leaves out, in `dev/toy/<domain>/`. The author's decision, 2026-12-04, with no trial ([GAPS](GAPS.md#decided-without-a-trial-toy-problems-2026-12-04)).
 
 ## v1.8 — 2026-12-03
