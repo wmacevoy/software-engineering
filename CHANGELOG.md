@@ -43,6 +43,12 @@ yours.
   only on what it reads, and the unit of version is the unit of use. The author's decision, 2026-12-06, on one measured domain
   ([GAPS](GAPS.md#field-report-the-copy-domain-of-gosh-2026-12-06), [and a parallel trial](GAPS.md#field-report-parallel-changes-to-one-domain-2026-12-06); issues #22 and #24).
 
+### Also changed
+
+- AGENTS.md's note to the owner and ADOPT.md's load test add that a session started in a directory the runner does not trust
+  loads no CLAUDE.md, and says nothing: two trials ran without their guidance before a quote test caught it
+  ([GAPS](GAPS.md#field-report-parallel-changes-to-one-domain-2026-12-06), issue #23).
+
 ## v1.8 — 2026-12-03
 
 [Full diff from v1.7](https://github.com/wmacevoy/software-engineering/compare/v1.7...v1.8) ·

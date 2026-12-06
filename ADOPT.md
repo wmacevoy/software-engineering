@@ -57,7 +57,8 @@ In order. Each step is small, and the repository is better after any of them tha
    loads, with a test that does not depend on the tool: pick a phrase only AGENTS.md contains (any
    sentence of it will do), start a fresh session, and ask the agent to quote it without opening
    any file. An agent that cannot quote it, or that opens the file to answer, did not have it
-   loaded.
+   loaded. Run the test where the agents will run: a session started in a directory Claude Code
+   does not trust loads no CLAUDE.md, and says nothing ([GAPS](GAPS.md#field-report-parallel-changes-to-one-domain-2026-12-06)).
 
    *Claude Code, as documented and measured on 2026-10-27 (version 2.1.311). Detail like this has
    a short shelf life ([SE1/A10](guide/10-agents.md#a10)); check the date against your tool.*
