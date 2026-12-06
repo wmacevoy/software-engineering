@@ -763,8 +763,11 @@ land in the same gap.
 use. The author: "it's reason a library would bump at least a minor version." **Rests on:** one sample per cell, tasks of
 about ten lines, and layouts the agent made itself. That refactor left a stale comment in a file of the edge, which both
 split sessions fixed. It was measured again without that comment, and its conflict is not counted. The sessions kept no
-transcripts, so what each read is not known. **Open:** tokens showed no difference at this size, and roughly 26k of each
-session was guidance loaded at start, so the fear of large reasoning is untested. How often a change misses the edge is
+transcripts, so what each read is not known. **Corrected the same day:** the sessions ran in a directory Claude Code did not
+trust, so none loaded the project's guidance (AGENTS.md and QUICKREF, about 15k tokens). An earlier line here said roughly
+26k of each session was that guidance; it was the runner's own context. Every layout ran the same way, so the comparison
+stands, but it was a comparison of sessions working without the guide. **Open:** tokens showed no difference at this size,
+so the fear of large reasoning is untested. How often a change misses the edge is
 unknown: in gosh's history only three commits changed copy's decisions. The derived lists are a new build step, which in
 gosh is the owner's decision.
 
