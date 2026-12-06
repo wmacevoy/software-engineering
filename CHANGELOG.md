@@ -26,6 +26,11 @@ yours.
 
 ## v1.9 — unreleased
 
+### New
+
+- [SE1/F6](guide/03-feedback.md#f6) Give a hard problem a toy to experiment on, where hard means checking a change takes longer than making it: small, kept, pinned to the real tools, saying what it
+  leaves out, in `dev/toy/<domain>/`. The author's decision, 2026-12-04, with no trial ([GAPS](GAPS.md#decided-without-a-trial-toy-problems-2026-12-04)).
+
 ### Changed
 
 - [SE1/D15](guide/05-design.md#d15) Check a change in three rings: the domain's own check, the neighboring domains check, and the

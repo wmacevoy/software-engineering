@@ -81,5 +81,6 @@ find the guide using one of these loosely, that is a bug.
 | **Technical debt**      | Carry taken on knowingly, to be repaid.                                                              |
 | **Thin vertical slice** | A narrow path through every layer, end to end, built first and then widened.                         |
 | **Torn work** | A change interrupted between started and done, left looking like the current state: a half-applied refactor that compiles, a queue row still *in progress*, a summary that says *done* ([SE1/U7](guide/02-unknowing.md#u7)). |
+| **Toy** | A small problem kept beside a hard one, like it in the way that matters, where a whole idea runs in minutes; pinned to the real tools, and saying what it leaves out ([SE1/F6](guide/03-feedback.md#f6)). |
 | **Transitive dependency** | A library your libraries depend on — code you ship but never chose directly. |
 | **Working set**         | `REQUIREMENTS_vX`, `DESIGN_vX`, `QUEUE`, `FINDINGS` — in the repository, versioned with the code.    |
