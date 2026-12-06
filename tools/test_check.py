@@ -432,15 +432,15 @@ class PlantedInHistory(Repo):
         self.plant("guide/03-feedback.md", lambda t: t.replace("\n\n---\n\nNext:", "\n\n## Aside\n\nNot F5's text.\n\n---\n\nNext:", 1))
         self.green()
 
-    def test_v1_10_sorts_after_v1_9(self):
-        self.tag("v1.9", self.git("rev-list", "--max-parents=0", "HEAD").split()[0])
+    def test_v9_10_sorts_after_v9_9(self):
+        self.tag("v9.9", self.git("rev-list", "--max-parents=0", "HEAD").split()[0])
         # Commit in the copy: a contributor runs this with uncommitted edits, and the tag must hold U10's text.
         self.git("add", "-A")
         self.git("-c", "user.name=test", "-c", "user.email=test@example.com", "commit", "-q", "--allow-empty", "-m", "planted")
-        self.tag("v1.10")
+        self.tag("v9.10")
         rc, out = self.tool("tools/since.py", UNKNOWING)
         self.assertEqual(rc, 0, out)
-        self.assertRegex(out, r"U10\t[^\n]*since v1\.10|U10\t\*Since v1\.10")
+        self.assertRegex(out, r"U10\t[^\n]*since v9\.10|U10\t\*Since v9\.10")
 
 
 class NoOtherRuntime(unittest.TestCase):
