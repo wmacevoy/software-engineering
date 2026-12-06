@@ -79,14 +79,15 @@ the wrong thing." Only a person looking at the running thing does.
 
 ### <a id="f4"></a>SE1/F4. Nothing has mass, so build the signals
 
-*Since v1.5 (2026-11-04).*
+*Changed in v1.9 (unreleased).*
 
 > **Quick:** Nothing sags or cracks: a bad design holds itself up at full speed with the tests passing. Every signal a physical structure gives for free must be built on purpose. If this were wrong, what would tell us, and when?
 
 Mass supplies error signals for free: a bad structure sags, cracks, or falls down, and nobody has to
 be clever to notice. **Software has no gravity, so nothing collapses to tell you.** A bad design
-holds itself up indefinitely, at full speed, with the tests passing. The one gravity a project makes for
-itself ([SE1/W14](08-work.md#w14)) is a cost, not a signal.
+holds itself up indefinitely, at full speed, with the tests passing. The gravity a project makes for
+itself is a cost, not a signal: the order of its decisions, chosen on purpose ([SE1/W14](08-work.md#w14)),
+and the slow checks, long iterations, and serialized work that come back unasked ([SE1/F7](#f7)).
 
 Every feedback loop in this chapter exists to replace a signal that mass would have given away. None
 of them arrive by default.
@@ -154,6 +155,52 @@ drift: for a day the toy's lessons and its copy of the tool used different names
 what showed it.
 
 > **Ask:** "Where can I try this whole idea in five minutes, and what does that place leave out?"
+
+
+### <a id="f7"></a>SE1/F7. Notice when you put gravity back in
+
+*New in v1.9 (unreleased).*
+
+> **Quick:** Software starts weightless; gravity comes back in unasked. Expensive tests, long iterations, and work serialized behind work each make it behave like a bridge, and the method drifts toward a bridge's. Notice when you add weight, ask which decision needs it (SE1/F1), and take the rest out.
+
+A bridge gets its method from gravity. Its one real test costs a year and a fortune, so everything
+checkable is moved before it ([SE1/F1](#f1)). Software has no mass ([SE1/F4](#f4)): a test can cost a
+second, an iteration a day, and any two people can work at once. Every fast loop in this guide
+rests on that.
+
+**It does not stay that way.** A project adds weight back a little at a time, and nobody chooses
+it. Then the method drifts toward the bridge's: fewer tries, bigger batches, more sign-off, and more
+fear ([SE1/P3](01-purpose.md#p3)). Three tells:
+
+- **Expensive tests.** The check takes minutes, or needs the whole system built from nothing, so
+  people stop running it and batch their changes. Lower the cost ([SE1/F2](#f2)), push each error
+  to the cheapest loop ([SE1/F3](#f3)), check a domain in rings ([SE1/D15](05-design.md#d15)), or
+  try the idea on a toy ([SE1/F6](#f6)).
+- **Long iterations.** Weeks pass between a change and the person who can say it is wrong: a demo, a
+  release, a review. Shorten the period ([SE1/W9](08-work.md#w9)) and cut thin slices
+  ([SE1/W6](08-work.md#w6)).
+- **Serialized development.** Work waits on other work: one file everyone edits, one person who
+  must review, "can't start B until A is done." Write the interface first ([SE1/W5](08-work.md#w5)),
+  split along a boundary ([SE1/H1](09-people.md#h1), [SE1/D15](05-design.md#d15)), and spread the
+  load ([SE1/H11](09-people.md#h11)).
+
+**Some weight earns its place.** A one-way door gets care ([SE1/W4](08-work.md#w4),
+[SE1/D11](05-design.md#d11)), and the order of mission, shape, requirements, and design is gravity
+chosen on purpose ([SE1/W14](08-work.md#w14)). Ask F1's question of the weight: which decision needs
+it? Weight that no decision needs is accidental ([SE1/D8](05-design.md#d8)), and every later change
+carries it ([SE1/D12](05-design.md#d12)).
+
+**It comes back slowly, so measure it.** Measure the time from a change to a verdict on each loop,
+the length of an iteration, and how much work waits on one person or one file. Give each number a
+date, so that its growth shows ([SE1/U7](02-unknowing.md#u7)).
+
+From the field: in gosh, the whole check took 190 seconds warm, about 56 of them rebuilding
+everything from nothing. On a change inside one domain, the neighboring domains check reached the same
+verdict in 29 ([GAPS](../GAPS.md#field-report-the-copy-domain-of-gosh-2026-12-06)). What would show
+it wrong: a team whose loops slowed, whose iterations grew, and whose work queued behind one person,
+with no drift in its method and no rise in fear.
+
+> **Ask:** "What have we made slow, long, or one at a time, and which decision needed it?"
 
 
 ---

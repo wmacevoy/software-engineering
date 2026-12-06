@@ -1,6 +1,6 @@
 # SE1 quick reference
 
-One line per principle of SE1, a guide of 107 software-engineering guidelines for humans and agents, condensed so a reader who will never open the chapters gets the move and its reason. These are guidelines, not law: they point, and you decide; where a line leaves a hole, that hole is a place to decide in. The ID finds the full text in `guide/` when a line is not enough.
+One line per principle of SE1, a guide of 108 software-engineering guidelines for humans and agents, condensed so a reader who will never open the chapters gets the move and its reason. These are guidelines, not law: they point, and you decide; where a line leaves a hole, that hole is a place to decide in. The ID finds the full text in `guide/` when a line is not enough.
 
 ## 1. Purpose
 
@@ -31,6 +31,7 @@ One line per principle of SE1, a guide of 107 software-engineering guidelines fo
 - **SE1/F4** Nothing sags or cracks: a bad design holds itself up at full speed with the tests passing. Every signal a physical structure gives for free must be built on purpose. If this were wrong, what would tell us, and when?
 - **SE1/F5** Aim at coverage and get tests with no assertions; at velocity and estimates inflate; at "every requirement has a test" and get tests that assert nothing. Keep the reason attached to the rule wherever it appears; ask how you would cheaply fake it.
 - **SE1/F6** Where checking a change to a domain takes longer than making it, keep a toy beside it: small, like the real problem in the way that matters, pinned to the real tools, saying what it leaves out. Try whole ideas there in minutes; believe them only once they have run on the real thing.
+- **SE1/F7** Software starts weightless; gravity comes back in unasked. Expensive tests, long iterations, and work serialized behind work each make it behave like a bridge, and the method drifts toward a bridge's. Notice when you add weight, ask which decision needs it (SE1/F1), and take the rest out.
 
 ## 4. Requirements
 

@@ -30,9 +30,14 @@ yours.
 
 - [SE1/F6](guide/03-feedback.md#f6) Give a hard problem a toy to experiment on, where hard means checking a change takes longer than making it: small, kept, pinned to the real tools, saying what it
   leaves out, in `dev/toy/<domain>/`. The author's decision, 2026-12-04, with no trial ([GAPS](GAPS.md#decided-without-a-trial-toy-problems-2026-12-04)).
+- [SE1/F7](guide/03-feedback.md#f7) Notice when you put gravity back in: expensive tests, long iterations, and serialized development
+  make software behave like a bridge, and the method drifts toward a bridge's. The author's decision, 2026-12-06, with one field
+  example and no trial ([GAPS](GAPS.md#decided-without-a-trial-gravity-put-back-2026-12-06)).
 
 ### Changed
 
+- [SE1/F4](guide/03-feedback.md#f4) W14's order of decisions is no longer the only gravity a project makes for itself: slow checks, long
+  iterations, and serialized work come back unasked ([SE1/F7](guide/03-feedback.md#f7)).
 - [SE1/D15](guide/05-design.md#d15) Check a change in three rings: the domain's own check, the neighboring domains check, and the
   whole check before a release. A failure an outer ring finds first is a test missing from the inner one, and a test is skipped
   only on what it reads. The author's decision, 2026-12-06, on one measured domain

@@ -738,6 +738,17 @@ adoption review asks instead.
 claims alone, all by one author with agents of one family (PR #18). This entry was written from that description and reran nothing.
 **Open:** whether a project that prefers domains scales further than one that does not.
 
+## Decided without a trial: gravity put back, 2026-12-06
+
+The author, after the copy domain's numbers: "i think the general principle is notice when you are putting gravity back in:
+long iterations, expensive tests, serialized development." [SE1/F4](guide/03-feedback.md#f4) said that software has no
+gravity, and that the one gravity a project makes for itself is [SE1/W14](guide/08-work.md#w14)'s order of decisions. That
+is now the gravity chosen on purpose, and [SE1/F7](guide/03-feedback.md#f7) names the kind that comes back unasked.
+
+**Rests on:** one field example, the report below: a whole check that rebuilt from nothing every time, and a ring that gave
+the same verdict in a sixth of the time. **Open:** whether the method really drifts as weight grows. Nothing has counted
+it. Git and a check's timings could: the size of diffs against how long the check takes, over a project's life.
+
 ## Field report: the copy domain of gosh, 2026-12-06
 
 Issues #22 and #24. Claude Opus 5.5 timed gosh's checks on its copy domain, in a throwaway clone at `2b6c9e4`, on Debian 12

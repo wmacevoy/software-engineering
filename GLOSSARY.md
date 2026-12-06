@@ -39,6 +39,7 @@ find the guide using one of these loosely, that is a bug.
 | **Feature flag** | A setting that turns a feature on or off without a new deploy. |
 | **Fence**               | A checkpoint that proves something: a demo, a check that exits nonzero, a deploy. A meeting is not one. |
 | **Fundamental shape** | The versioned and heavy aesthetic that decides what belongs here, through a few guidelines held by one named person; a sign it is working is that someone can guess the next part from the last ([SE1/D9](guide/05-design.md#d9)). For what one part promises another, see **contract**. "Shape" alone is plain English and never means this. |
+| **Gravity** | Whatever makes checking or changing software slow, long, or one at a time, as physics does for a bridge. Some is chosen on purpose ([SE1/W14](guide/08-work.md#w14)); most comes back unasked ([SE1/F7](guide/03-feedback.md#f7)). |
 | **Health check** | An endpoint that reports whether the app is working; split into *liveness* and *readiness* (below). A deploy is *health-gated* when it waits for it. |
 | **Idempotency key** | A unique value a caller attaches to a request so that sending it twice has the effect of sending it once. |
 | **Idempotent**          | Doing it twice equals doing it once.                                                                 |
