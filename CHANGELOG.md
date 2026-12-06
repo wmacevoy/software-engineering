@@ -24,6 +24,15 @@ the checker holds a patch to that.
 **If you keep a copy** of AGENTS.md or the templates, read *For copies* in each release newer than
 yours.
 
+## v1.9 — unreleased
+
+### Changed
+
+- [SE1/D15](guide/05-design.md#d15) Check a change in three rings: the domain's own check, the neighboring domains check, and the
+  whole check before a release. A failure an outer ring finds first is a test missing from the inner one, and a test is skipped
+  only on what it reads. The author's decision, 2026-12-06, on one measured domain
+  ([GAPS](GAPS.md#field-report-the-copy-domain-of-gosh-2026-12-06); issues #22 and #24).
+
 ## v1.8 — 2026-12-03
 
 [Full diff from v1.7](https://github.com/wmacevoy/software-engineering/compare/v1.7...v1.8) ·

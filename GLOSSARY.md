@@ -58,6 +58,7 @@ find the guide using one of these loosely, that is a bug.
 | **Mission** | The intentions this project is aimed at, stated broadly. Only the client can change it, and it is almost always *judged* ([SE1/D9](guide/05-design.md#d9), [SE1/U10](guide/02-unknowing.md#u10)). |
 | **Mock** | A stand-in for a real component, used so its consumer can be built and tested first. A good one misbehaves on request. (Also called a fake or stand-in; this guide says mock.) |
 | **Monotonic clock**     | A clock that only moves forward and does not jump when the wall clock is corrected.                  |
+| **Neighboring domains check** | Of a change inside a domain: the domain's own check, and every test that reaches it across its boundary from a domain that uses it. The verdict on a change that keeps the boundary and claims; never the whole check ([SE1/D15](guide/05-design.md#d15)). |
 | **Observable**          | Checkable from outside, without reading the source.                                                  |
 | **One-way door**        | A decision that cannot be cheaply undone: a schema with data under it, a published interface, a distributed key, data collected about people. |
 | **Page (verb)** | To notify an on-call person urgently, by phone or pager, because an alert fired. |

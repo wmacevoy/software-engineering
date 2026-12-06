@@ -504,9 +504,9 @@ than the pattern's name did.
 
 ### <a id="d15"></a>SE1/D15. Prefer Claim-Boundary Domains: a vocabulary, a boundary, and claims
 
-*New in v1.8 (2026-12-03).*
+*Changed in v1.9 (unreleased).*
 
-> **Quick:** Unless there is a reason not to, build from Claim-Boundary Domains; a simple thing is one small one. Each is a small precise vocabulary, a boundary (its API or ABI), and claims written in that vocabulary about that boundary. Use one through its boundary and claims, never its inside. A claim on a vague word cannot be shown false, and every added word makes claims costlier to check.
+> **Quick:** Unless there is a reason not to, build from Claim-Boundary Domains; a simple thing is one small one. Each is a small precise vocabulary, a boundary (its API or ABI), and claims written in that vocabulary about that boundary. Use one through its boundary and claims, never its inside. A claim on a vague word cannot be shown false, and every added word makes claims costlier to check. Check a change in three rings: the domain's own check, which can only refuse; the neighboring domains check, every test that crosses its boundary, which gives the verdict on a change inside; and the whole check, nothing skipped, before a release. A failure an outer ring finds first is a test missing from the inner one.
 
 Nobody can reason about a large thing all at once, agents included, and there are many ways to
 manage that: layers, services, pipelines, objects, events, a framework's conventions. This guide
@@ -575,13 +575,42 @@ check the cases they name ([SE1/T10](06-testing.md#t10)); proved, which covers e
 stated, and then it is a K4 its users rest on, named as such ([SE1/U4](02-unknowing.md#u4)). The
 discipline does not change with the evidence: users reason from the claims either way.
 
+**Check a change in three widening rings, and let each one show where the ring inside it is thin.**
+
+- **The domain's own check:** its tests or proofs of its claims, at its boundary. It needs nothing
+  else built and answers in seconds. It can refuse a change, but it cannot pass one alone.
+- **The neighboring domains check:** the domain's own check, and every test that reaches the domain
+  across its boundary from a domain that uses it. A change inside a domain that keeps its boundary
+  and claims can break only what crosses that boundary, so this check gives the verdict on such a
+  change. A change to the boundary or the claims also runs the neighbors' own checks again.
+- **The whole check,** with nothing skipped, before every release.
+
+In one measured domain, those took 7 seconds, 29, and 190 for the same change. A planted bug in the
+wiring passed the domain's own check and failed the neighboring domains check ([GAPS](../GAPS.md#field-report-the-copy-domain-of-gosh-2026-12-06)).
+
+**A failure that the neighboring domains check finds first is a finding about the domain's own
+check.** A claim was stated but not tested at the boundary. Add that test inside the domain, and
+watch it fail on the same break ([SE1/T3](06-testing.md#t3)), so the fast ring catches it next
+time. Test what the claim is about: "a copy that is cut off does not send the saved part again"
+shows in the bytes sent, never in the file at the end, which is the same either way. The edges,
+where a domain's logic meets the world ([SE1/D7](#d7)), are where its own check is most likely thin.
+
+**Skip only what cannot have changed, and say exactly what that is.** A test of a domain's claims runs
+again when that domain's inside changes. A test that only uses a domain runs again when that
+domain's boundary or claims change. A test that copies a file tests the copy domain, whatever it is
+filed under. A list written by hand of what each test depends on drifts from what the test reads,
+so derive it where you can. The whole check, with nothing skipped, catches a list that missed
+something ([SE1/U7](02-unknowing.md#u7)).
+
 What it rests on: one field project that holds its parts by proof, a small teaching example, and
 two trials of a small model working from claims alone, all by one author with agents of one family.
+The three rings rest on one domain of that project, measured once, on one machine.
 What would show it wrong: a project that scaled further by another strategy, with no domains in this
 sense, and whose next maintainer could still guess the next part from the last.
 
 > **Ask:** "What are this domain's words, and what does it claim in them? Could someone use it
-> correctly from those alone?"
+> correctly from those alone? Which of its claims does its own check miss that the neighboring
+> domains check would catch?"
 
 ---
 

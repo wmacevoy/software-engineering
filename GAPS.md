@@ -738,6 +738,31 @@ adoption review asks instead.
 claims alone, all by one author with agents of one family (PR #18). This entry was written from that description and reran nothing.
 **Open:** whether a project that prefers domains scales further than one that does not.
 
+## Field report: the copy domain of gosh, 2026-12-06
+
+Issues #22 and #24. Claude Opus 5.5 timed gosh's checks on its copy domain, in a throwaway clone at `2b6c9e4`, on Debian 12
+with 2 cores, one run per cell ([the numbers](https://github.com/wmacevoy/software-engineering/issues/24#issuecomment-7449744836)).
+It tried three changes: one that kept the behavior, a planted bug in the logic, and a planted bug in the wiring at the edge.
+
+| Change | The domain's own check | The neighboring domains check | The whole check |
+| --- | --- | --- | --- |
+| none, warm | 2.5 s | 23–28 s | 193 s |
+| kept the behavior | 16 s, pass | 29 s, pass | 215 s, pass |
+| bug in the logic | 7 s, **fail** | not run | 69 s, fail |
+| bug in the wiring | 7 s, **pass** | 29 s, **fail** | 189 s, fail |
+
+The wiring bug made a resumed copy send the saved part again. The file at the end was right, so the domain's own fact about
+resuming passed. Only a test from outside, one that watched the part's size, caught it. The fix was a test inside the
+domain that counts the bytes sent. It failed on the same bug and passed without it. gosh's whole check already skipped
+tests by what they depend on, and one test that copies files was listed as depending only on two other domains. A change
+inside copy did not run it again ([gosh#7](https://github.com/wmacevoy/gosh/issues/7)).
+
+**Changed, the author's decision, 2026-12-06:** [SE1/D15](guide/05-design.md#d15) checks a change in three rings, names the
+neighboring domains check, says that a failure found in an outer ring is a test missing from an inner one, and skips a test
+only on what it reads. **Rests on:** one domain, one machine, one sample per cell, and a check run as a prototype script, not
+a mode of gosh's. **Open:** whether the ratio holds in other domains and projects. Nothing here measures coordination
+(issue #23), or the merge conflicts that issue #22 says the same boundaries retire.
+
 ## Field report: Packard Power Rankings, 2026-10-30
 
 Issue #4: an agent adopted v1.3.2 on a site in production, with every step done and the doctor nearly green. Three fresh
