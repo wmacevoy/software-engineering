@@ -55,6 +55,12 @@ guide that [SE1/W10](guide/08-work.md#w10) asks for; the guide itself is in `gui
   markers carry the release's date before the tag exists. `since --check` takes a dated, untagged top
   section as the release being made and says so, so push the commit on a branch, and tag it and push the
   tag with `main` only when all six CI jobs pass on it. Copies read *For copies* under the release in the CHANGELOG.
+  Before tagging, check the release commit against the projects that copy the guide, its neighboring domains
+  ([SE1/D15](guide/05-design.md#d15)), today [gosh](https://github.com/wmacevoy/gosh) and
+  [strong-domains](https://github.com/wmacevoy/strong-domains): in a clean clone of each, copy it in as ADOPT.md's upgrade does, then run
+  `se --doctor`, the only step of either's check that reads the guide (2026-12-06), and the load test (a fresh session quotes a new
+  line of AGENTS.md and of QUICKREF without opening a file). Expect one new failure in each, the Foundation's pin,
+  which only that project's owner moves; anything else is a finding to resolve before the tag.
 - **Sources.** A number or a quotation in the guide cites an entry in `archive/`, which records
   the URL, the date, the checksum, and whether the reviewer opened it
   ([SE1/D13](guide/05-design.md#d13)). Reviews of the guide are proposals and live in
