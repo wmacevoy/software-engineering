@@ -234,4 +234,4 @@ testing was Claude-only and asks others to push back.
 ## Deferred
 
 - *Not yet:* REQUIREMENTS for the compaction project's tooling, which lives elsewhere.
-- *Not yet:* a `docs/` index page on the site; `docs/` is hidden from the nav on purpose.
+- ~~*Not yet:* a `docs/` index page on the site.~~ Removed 2026-12-06 (the author): `docs/` moved to `dev/docs/`, so there is no such page to make.
