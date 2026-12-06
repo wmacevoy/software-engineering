@@ -504,7 +504,7 @@ than the pattern's name did.
 
 ### <a id="d15"></a>SE1/D15. Prefer Claim-Boundary Domains: a vocabulary, a boundary, and claims
 
-*Changed in v1.9 (unreleased).*
+*Changed in v1.9 (2026-12-06).*
 
 > **Quick:** Unless there is a reason not to, build from Claim-Boundary Domains; a simple thing is one small one. Each is a small precise vocabulary, a boundary (its API or ABI), and claims written in that vocabulary about that boundary. Use one through its boundary and claims, never its inside. A claim on a vague word cannot be shown false, and every added word makes claims costlier to check. Check a change in three rings: the domain's own check, which can only refuse; the neighboring domains check, every test that crosses its boundary, which gives the verdict on a change inside; and the whole check, nothing skipped, before a release. A failure an outer ring finds first is a test missing from the inner one. Version a domain in the pieces its users use, so that an addition elsewhere re-tests nothing.
 

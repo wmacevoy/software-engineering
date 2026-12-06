@@ -31,9 +31,9 @@ import urllib.request
 from collections import namedtuple
 from pathlib import Path
 
-RELEASE = "v1.8"
+RELEASE = "v1.9"
 # sha256 of AGENTS.md at RELEASE. `se --self` checks it in the guide's tree; the release commit sets it.
-AGENTS_SHA256 = "36549d6903dab6bc6a3da07432b1a54764dd61cb65c2788fe42dcf8cc09a07a5"
+AGENTS_SHA256 = "0dfaa89a6fd72a978bff686782d8fde92834541caed5575ddc4b7a2cacf1f734"
 GUIDE_REPO = "wmacevoy/software-engineering"
 LOW_DISK_GB = 10        # warn below (invented)
 NO_DISK_GB = 2          # fail below (invented)

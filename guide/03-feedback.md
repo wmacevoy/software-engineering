@@ -79,7 +79,7 @@ the wrong thing." Only a person looking at the running thing does.
 
 ### <a id="f4"></a>SE1/F4. Nothing has mass, so build the signals
 
-*Changed in v1.9 (unreleased).*
+*Changed in v1.9 (2026-12-06).*
 
 > **Quick:** Nothing sags or cracks: a bad design holds itself up at full speed with the tests passing. Every signal a physical structure gives for free must be built on purpose. If this were wrong, what would tell us, and when?
 
@@ -117,7 +117,7 @@ they are following it.
 
 ### <a id="f6"></a>SE1/F6. Give a hard problem a toy to experiment on
 
-*Since v1.9 (unreleased).*
+*Since v1.9 (2026-12-06).*
 
 > **Quick:** Where checking a change to a domain takes longer than making it, keep a toy beside it: small, like the real problem in the way that matters, pinned to the real tools, saying what it leaves out. Try whole ideas there in minutes; believe them only once they have run on the real thing.
 
@@ -159,7 +159,7 @@ what showed it.
 
 ### <a id="f7"></a>SE1/F7. Notice when you put gravity back in
 
-*New in v1.9 (unreleased).*
+*New in v1.9 (2026-12-06).*
 
 > **Quick:** Software starts weightless; gravity comes back in unasked. Expensive tests, long iterations, and work serialized behind work each make it behave like a bridge, and the method drifts toward a bridge's. Notice when you add weight, ask which decision needs it (SE1/F1), and take the rest out.
 

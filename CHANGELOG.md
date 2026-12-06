@@ -24,7 +24,14 @@ the checker holds a patch to that.
 **If you keep a copy** of AGENTS.md or the templates, read *For copies* in each release newer than
 yours.
 
-## v1.9 — unreleased
+## v1.9 — 2026-12-06
+
+[Full diff from v1.8](https://github.com/wmacevoy/software-engineering/compare/v1.8...v1.9) ·
+108 principles, 2 new and 2 changed in meaning. Checked before release against gosh and strong-domains, which copy the guide:
+`se --doctor` there fails only on each one's Foundation pin, and a fresh session in each quotes the new lines.
+
+**For copies:** re-copy AGENTS.md, QUICKREF.md, `se.py`, and the templates, which now link to v1.9, and move the Foundation
+to SE1.9 in a new requirements version; `se --doctor` fails until you do.
 
 ### New
 
