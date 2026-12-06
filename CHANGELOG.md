@@ -40,8 +40,8 @@ yours.
   iterations, and serialized work come back unasked ([SE1/F7](guide/03-feedback.md#f7)).
 - [SE1/D15](guide/05-design.md#d15) Check a change in three rings: the domain's own check, the neighboring domains check, and the
   whole check before a release. A failure an outer ring finds first is a test missing from the inner one, and a test is skipped
-  only on what it reads. The author's decision, 2026-12-06, on one measured domain
-  ([GAPS](GAPS.md#field-report-the-copy-domain-of-gosh-2026-12-06); issues #22 and #24).
+  only on what it reads, and the unit of version is the unit of use. The author's decision, 2026-12-06, on one measured domain
+  ([GAPS](GAPS.md#field-report-the-copy-domain-of-gosh-2026-12-06), [and a parallel trial](GAPS.md#field-report-parallel-changes-to-one-domain-2026-12-06); issues #22 and #24).
 
 ## v1.8 — 2026-12-03
 

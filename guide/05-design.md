@@ -506,7 +506,7 @@ than the pattern's name did.
 
 *Changed in v1.9 (unreleased).*
 
-> **Quick:** Unless there is a reason not to, build from Claim-Boundary Domains; a simple thing is one small one. Each is a small precise vocabulary, a boundary (its API or ABI), and claims written in that vocabulary about that boundary. Use one through its boundary and claims, never its inside. A claim on a vague word cannot be shown false, and every added word makes claims costlier to check. Check a change in three rings: the domain's own check, which can only refuse; the neighboring domains check, every test that crosses its boundary, which gives the verdict on a change inside; and the whole check, nothing skipped, before a release. A failure an outer ring finds first is a test missing from the inner one.
+> **Quick:** Unless there is a reason not to, build from Claim-Boundary Domains; a simple thing is one small one. Each is a small precise vocabulary, a boundary (its API or ABI), and claims written in that vocabulary about that boundary. Use one through its boundary and claims, never its inside. A claim on a vague word cannot be shown false, and every added word makes claims costlier to check. Check a change in three rings: the domain's own check, which can only refuse; the neighboring domains check, every test that crosses its boundary, which gives the verdict on a change inside; and the whole check, nothing skipped, before a release. A failure an outer ring finds first is a test missing from the inner one. Version a domain in the pieces its users use, so that an addition elsewhere re-tests nothing.
 
 Nobody can reason about a large thing all at once, agents included, and there are many ways to
 manage that: layers, services, pipelines, objects, events, a framework's conventions. This guide
@@ -604,9 +604,21 @@ filed under. A list written by hand of what each test depends on drifts from wha
 so derive it where you can. The whole check, with nothing skipped, catches a list that missed
 something ([SE1/U7](02-unknowing.md#u7)).
 
+**Make the unit of version the unit of use.** A user is tested again whenever something it
+includes changes, just as an application is tested again when a library it links releases even a
+minor version ([SE1/D11](#d11)). Put two unrelated things behind one boundary file, and adding to
+one is a new version of both: every user of either is tested again. Split the boundary so each
+user depends only on what it uses, and an addition elsewhere owes that user nothing. In one domain,
+adding a decision to a header the edge included cost 27 seconds of checks, the edge's included.
+In a header of its own it cost 1 second, because the edge does not use it. The same split lets two
+people add two things at once without touching a common file, but only if nothing lists the parts
+by hand. Lists kept sorted by hand still collided; lists derived from the files did not
+([GAPS](../GAPS.md#field-report-parallel-changes-to-one-domain-2026-12-06)).
+
 What it rests on: one field project that holds its parts by proof, a small teaching example, and
 two trials of a small model working from claims alone, all by one author with agents of one family.
-The three rings rest on one domain of that project, measured once, on one machine.
+The three rings and the unit of version rest on one domain of that project: measured once, on one
+machine, and in one trial of two parallel changes, one sample each.
 What would show it wrong: a project that scaled further by another strategy, with no domains in this
 sense, and whose next maintainer could still guess the next part from the last.
 

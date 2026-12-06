@@ -738,6 +738,36 @@ adoption review asks instead.
 claims alone, all by one author with agents of one family (PR #18). This entry was written from that description and reran nothing.
 **Open:** whether a project that prefers domains scales further than one that does not.
 
+## Field report: parallel changes to one domain, 2026-12-06
+
+Issue #22. Claude Opus 5.5 gave two headless sessions (Claude Sonnet) two small tasks at once in gosh's copy domain: each
+added one decision, about ten lines, with its tests. It ran them in three layouts, in a throwaway copy at `2b6c9e4`, then
+merged each pair. **shared** is gosh as it is: one header for the decisions and one test file. **split** has one header
+and one test per decision, with the lists in `Makefile.am` kept by hand, one entry a line, in order. **split-derived** is
+split, but with those lists written from the files by a build step.
+
+| | shared | split | split-derived |
+| --- | --- | --- | --- |
+| tokens per session, A / B | 254k / 308k | 267k / 230k | 256k / 252k |
+| conflicts on merging the pair | 1, a README table row | 3, `Makefile.am`: the two names sorted next to each other | 0 |
+| compile after the change | 4.8 s | 0.9 s | 0.9 s |
+| test programs the change reaches | 4 of 8 | 1 of 19 | 1 of 19 |
+| reaches the edge, so the neighboring domains check runs (about 20 s more) | yes | no | no |
+
+All six changes passed copy's check, and so did split-derived's merge. **What each rule bought:** splitting by decision
+cut what a change reaches, because the edge includes the shared header and so every new decision was a new version of
+what the edge reads. Deriving the lists removed the conflicts. Lists kept sorted by hand did not, because two new names can
+land in the same gap.
+
+**Changed, the author's decision, 2026-12-06:** [SE1/D15](guide/05-design.md#d15) makes the unit of version the unit of
+use. The author: "it's reason a library would bump at least a minor version." **Rests on:** one sample per cell, tasks of
+about ten lines, and layouts the agent made itself. That refactor left a stale comment in a file of the edge, which both
+split sessions fixed. It was measured again without that comment, and its conflict is not counted. The sessions kept no
+transcripts, so what each read is not known. **Open:** tokens showed no difference at this size, and roughly 26k of each
+session was guidance loaded at start, so the fear of large reasoning is untested. How often a change misses the edge is
+unknown: in gosh's history only three commits changed copy's decisions. The derived lists are a new build step, which in
+gosh is the owner's decision.
+
 ## Decided without a trial: gravity put back, 2026-12-06
 
 The author, after the copy domain's numbers: "i think the general principle is notice when you are putting gravity back in:
