@@ -581,8 +581,10 @@ discipline does not change with the evidence: users reason from the claims eithe
   else built and answers in seconds. It can refuse a change, but it cannot pass one alone.
 - **The neighboring domains check:** the domain's own check, and every test that reaches the domain
   across its boundary from a domain that uses it. A change inside a domain that keeps its boundary
-  and claims can break only what crosses that boundary, so this check gives the verdict on such a
-  change. A change to the boundary or the claims also runs the neighbors' own checks again.
+  and claims can break only what crosses that boundary, provided it touches nothing shared outside
+  it: a global, a signal's handling, the environment, a file another domain reads. Whatever it
+  does touch is part of its boundary and needs a claim ([SE1/D10](#d10), [SE1/T5](06-testing.md#t5)).
+  So this check gives the verdict on such a change. A change to the boundary or the claims also runs the neighbors' own checks again.
 - **The whole check,** with nothing skipped, before every release.
 
 In one measured domain, those took 7 seconds, 29, and 190 for the same change. A planted bug in the

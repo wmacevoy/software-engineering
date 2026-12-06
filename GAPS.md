@@ -760,7 +760,7 @@ inside copy did not run it again ([gosh#7](https://github.com/wmacevoy/gosh/issu
 **Changed, the author's decision, 2026-12-06:** [SE1/D15](guide/05-design.md#d15) checks a change in three rings, names the
 neighboring domains check, says that a failure found in an outer ring is a test missing from an inner one, and skips a test
 only on what it reads. **Rests on:** one domain, one machine, one sample per cell, and a check run as a prototype script, not
-a mode of gosh's. **Open:** whether the ratio holds in other domains and projects. Nothing here measures coordination
+a mode of gosh's. The rings hold only for a domain that touches nothing shared outside its boundary. Issue #24's pilot found a library that changed a process-wide signal's handling and left it changed, which crosses no declared boundary, so D15 says that what a domain touches is part of its boundary. **Open:** whether the ratio holds in other domains and projects. Nothing here measures coordination
 (issue #23), or the merge conflicts that issue #22 says the same boundaries retire.
 
 ## Field report: Packard Power Rankings, 2026-10-30
