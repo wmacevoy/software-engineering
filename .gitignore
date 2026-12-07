@@ -1,3 +1,6 @@
 # The repository is Markdown and Python scripts with no dependencies.
 .DS_Store
 __pycache__/
+
+# personal launcher, not part of the repository
+/make-software-engineering
